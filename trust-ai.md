@@ -1,6 +1,6 @@
 # Xynaptic — Trust & Verification
 
-> Real-world data for AI agents — pay per request via x402. Every response Ed25519-signed.
+> Real-world data for AI agents — pay per request via x402. Payments settle on-chain and are verifiable.
 
 ## Live verification
 - **Live trust card (JSON)**: https://api.xynaptic.io/trust
@@ -34,7 +34,7 @@ Each line was read from the registry's own page on 2026-11-13. The grade is thei
 Correction policy: when a grade moves, this file moves with it. Two registries read the same surface and disagree — Lumière is cautious on 128 endpoints that Market402 scores A — so we publish both rather than the friendlier one.
 
 ## How verification works
-1. Every API response includes an Ed25519 signature in the header
+1. Every payment settles on-chain (x402/USDC) with a verifiable proof
 2. Verify the signature at https://api.xynaptic.io/trust using the public key published there
 3. No API key, no account required — payment is via standard HTTP 402 (x402 protocol) with USDC on Base, Polygon, Solana
 

@@ -2,7 +2,8 @@
 
 > Real-world data for AI agents — pay per request via x402 (USDC). 220 live services. No API key, no account. Payments settle on-chain and are verifiable at https://api.xynaptic.io/trust
 
-Xynaptic provides real-time, verifiable data for AI agents: French company registry, crypto & DeFi, SEC & EU stocks, banking & payments, energy & grid, aviation, rail, health, real estate, insurance, news. Built for agents: HTTP 402 flow, MCP server, signed responses.
+Xynaptic provides real-time, verifiable data for AI agents: French company registry, crypto & DeFi, SEC & EU stocks, banking & payments, energy & grid, aviation, rail, health, real estate, insurance, news. Built for agents: HTTP 402 flow, MCP server, on-chain settlement.
+
 
 ## Quick start for AI agents
 - Full API catalog (machine-readable, with live prices and examples): https://api.xynaptic.io/
