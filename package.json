@@ -13,7 +13,8 @@
     "test": "node index.js < /dev/null",
     "catalog:check": "python3 scripts/gen-catalog-docs.py --check",
     "catalog:sync": "python3 scripts/gen-catalog-docs.py",
-    "test:counters": "python3 scripts/test-doc-counters.py"
+    "test:counters": "python3 scripts/test-doc-counters.py",
+    "test:docsync": "python3 scripts/test-doc-reproducible.py"
   },
   "type": "commonjs",
   "keywords": [

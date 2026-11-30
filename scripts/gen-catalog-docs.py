@@ -132,7 +132,7 @@ def ancre(nom):
 def bloc_prix_reseau(cat):
     """Bloc markdown : les prix dependent du reseau depuis le 21/11 (plancher anti-gaz).
     Source de verite = le 402. Ce bloc evite qu'un agent croie a un prix unique."""
-    reseaux = ["base", "polygon", "arbitrum", "solana"]
+    reseaux = ["base", "polygon", "arbitrum", "solana", "robinhood"]
     planchers = {}
     for r in reseaux:
         vals = [s.get("prices_by_network", {}).get(r) for s in cat.values()]
@@ -146,7 +146,8 @@ def bloc_prix_reseau(cat):
               "in the 402 `accepts` array before you pay.", "",
               "| network | minimum per call |", "| - | - |"]
     noms = {"base": "Base (eip155:8453)", "polygon": "Polygon (eip155:137)",
-            "arbitrum": "Arbitrum One (eip155:42161)", "solana": "Solana"}
+            "arbitrum": "Arbitrum One (eip155:42161)", "solana": "Solana",
+            "robinhood": "Robinhood Chain (eip155:4663)"}
     for r in reseaux:
         if planchers[r]:
             lignes.append(f"| {noms[r]} | ${planchers[r]:g} |")
@@ -186,7 +187,7 @@ def corps_llms_full(catalogue, taxo):
     cat = {s["service"]: s for s in catalogue["services"]}
     lignes = [f"> Complete reference for AI agents. {total} live services. "
               "Prices $0.001-$0.50, USDC via x402 (HTTP 402). No API key. "
-              "Every response Ed25519-signed. Verify at https://api.xynaptic.io/trust",
+              "Payments settle on-chain. Verify at https://api.xynaptic.io/trust",
               "",
               "Generated from the live catalogue by scripts/xynaptic/gen-catalog-docs.py — "
               "do not edit by hand, run the generator.",
