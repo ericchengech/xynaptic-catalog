@@ -74,3 +74,15 @@ curl -s -X POST https://mcp.xynaptic.io/mcp \
 La rev.1 du sweep (13:53 UTC) avait relevé 7 écarts : 2 faux positifs sur des routes gratuites
 (corrigés dans la logique d'audit) et 5 services POST dont le pré-vol GET annonçait le prix de base
 au lieu du prix par réseau (corrigé côté worker, vérifié en live). Le détail figure en pied du fichier daté.
+
+## What is real, what is simulated
+
+- **Try it buttons on the site (free sandbox).** The three "Try it — free, no payment" buttons call `/v1/demo/*` for
+  `crypto-price`, `energy-price` and `company-search`. These calls are **free, need no API key and trigger no payment**;
+  the response carries an `X-Demo-Remaining` header with the daily quota left.
+- **Normal endpoints (`/v1/<service>`).** A call without payment returns **HTTP 402** with the exact price and payment
+  options. Nothing is delivered until the payment is settled. That is the real, paid path.
+- **Examples in the docs and on service pages.** They show the request shape. Unless they point explicitly to
+  `/v1/demo/*`, they describe the paid path and **can trigger a real payment** if replayed with a funded wallet.
+- **The public audits (`/trust/sweep/*`, `/trust/mcp/*`).** Generated with read-only calls: no payment, no write.
+  They verify challenges, prices and reachability — they never settle a payment.
