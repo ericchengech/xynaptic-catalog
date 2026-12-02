@@ -380,3 +380,9 @@ Or search us on the **x402 Bazaar**: `searchX402Resources({ query: "orderflow" }
 - Robinhood Chain (eip155:4663) — USDG (Global Dollar)
 
 *Real-time sources: Kraken, Hyperliquid, DefiLlama, CoinGecko, SNCF/Navitia, aviationweather, EPEX/awattar, Open-Meteo, honeypot.is, DexScreener. Curated 2h digests for news. Built by an independent builder.*
+
+## Public audits (verify without paying)
+
+- Catalogue audit (every service: 402 + advertised price + public page): `https://api.xynaptic.io/trust/sweep/latest.txt`
+- MCP end-to-end check (initialize → tools/list → tools/call): `https://api.xynaptic.io/trust/mcp/latest.txt`
+- Method and reproduction steps: [docs/AUDITS.md](docs/AUDITS.md)
