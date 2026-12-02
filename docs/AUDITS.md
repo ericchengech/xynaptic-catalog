@@ -60,3 +60,17 @@ curl -s -X POST https://mcp.xynaptic.io/mcp \
 ## Contact
 
 `contact@xynaptic.io` — précisez l'URL de l'audit concerné.
+
+## Premiers audits publiés
+
+| Date | Audit | Résultat |
+|---|---|---|
+| 2026-12-02 | Catalogue (220 services) | **220/220 conformes, 0 anomalie** — rev.2 après correctif |
+| 2026-12-02 | MCP E2E | `initialize` + `tools/list` (24 outils) + `tools/call` → challenge x402 sur 5 réseaux |
+
+- https://api.xynaptic.io/trust/sweep/2026-12-02.txt
+- https://api.xynaptic.io/trust/mcp/2026-12-02.txt
+
+La rev.1 du sweep (13:53 UTC) avait relevé 7 écarts : 2 faux positifs sur des routes gratuites
+(corrigés dans la logique d'audit) et 5 services POST dont le pré-vol GET annonçait le prix de base
+au lieu du prix par réseau (corrigé côté worker, vérifié en live). Le détail figure en pied du fichier daté.
