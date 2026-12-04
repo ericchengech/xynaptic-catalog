@@ -67,7 +67,7 @@ Services priced above the floor are identical on every network.
 ## Services by domain — overview (220 total)
 
 ### Crypto — 24 services
-Examples: crypto-brief ($0.015), crypto-brief-live ($0.01), crypto-price ($0.01), crypto-market ($0.02)
+Examples: crypto-brief ($0.02), crypto-brief-live ($0.02), crypto-price ($0.02), crypto-market ($0.02)
 Details: https://xynaptic.io/llms-full.txt#crypto
 
 ### AI Skills — 16 services
@@ -75,7 +75,7 @@ Examples: ai-chat ($0.02), ai-agent ($0.05), ai-company ($0.1), ai-finance ($0.0
 Details: https://xynaptic.io/llms-full.txt#ai-skills
 
 ### Finance — 20 services
-Examples: security-search ($0.02), security-price ($0.01), security-fundamentals ($0.03), security-technical ($0.02)
+Examples: security-search ($0.02), security-price ($0.02), security-fundamentals ($0.03), security-technical ($0.02)
 Details: https://xynaptic.io/llms-full.txt#finance
 
 ### Banking & Payments — 19 services
@@ -83,7 +83,7 @@ Examples: bank-transaction-categorize ($0.02), bank-cashflow ($0.03), bank-payme
 Details: https://xynaptic.io/llms-full.txt#banking-payments
 
 ### Rail — 8 services
-Examples: rail-news ($0.01), rail-disruptions ($0.01), rail-departures ($0.02), rail-train-status ($0.02)
+Examples: rail-news ($0.02), rail-disruptions ($0.02), rail-departures ($0.02), rail-train-status ($0.02)
 Details: https://xynaptic.io/llms-full.txt#rail
 
 ### Flight — 9 services
@@ -99,7 +99,7 @@ Examples: company-search ($0.02), company-profile ($0.02), company-people ($0.02
 Details: https://xynaptic.io/llms-full.txt#business
 
 ### Xynaptic Core — 8 services
-Examples: store-put ($0.01), store-get ($0.01), store-append ($0.01), watch-put ($0.01)
+Examples: store-put ($0.02), store-get ($0.02), store-append ($0.02), watch-put ($0.02)
 Details: https://xynaptic.io/llms-full.txt#xynaptic-core
 
 ### Industry & Commodities — 11 services
@@ -107,11 +107,11 @@ Examples: commodity-price ($0.02), battery-metals-brief ($0.03), industrial-raw-
 Details: https://xynaptic.io/llms-full.txt#industry-commodities
 
 ### Property — 11 services
-Examples: property-search ($0.01), property-transactions ($0.02), property-price ($0.02), property-valuation ($0.05)
+Examples: property-search ($0.02), property-transactions ($0.02), property-price ($0.02), property-valuation ($0.05)
 Details: https://xynaptic.io/llms-full.txt#property
 
 ### Insurance — 10 services
-Examples: insurance-search ($0.01), insurance-profile ($0.03), insurance-policy ($0.03), insurance-coverage ($0.03)
+Examples: insurance-search ($0.02), insurance-profile ($0.03), insurance-policy ($0.03), insurance-coverage ($0.03)
 Details: https://xynaptic.io/llms-full.txt#insurance
 
 ### Energy — 11 services
@@ -119,7 +119,7 @@ Examples: energy-solar-forecast ($0.02), energy-wind-forecast ($0.02), energy-pr
 Details: https://xynaptic.io/llms-full.txt#energy
 
 ### News — 8 services
-Examples: news-eu ($0.01), news-tech ($0.01), news-us ($0.01), news-asia ($0.01)
+Examples: news-eu ($0.02), news-tech ($0.02), news-us ($0.02), news-asia ($0.02)
 Details: https://xynaptic.io/llms-full.txt#news
 
 ### Health — 8 services
@@ -131,7 +131,7 @@ Examples: ao ($0.05), legal-brief ($0.02), tender-search ($0.02), job-market-bri
 Details: https://xynaptic.io/llms-full.txt#jobs-public
 
 ### Travel & Tourism — 4 services
-Examples: destination-brief ($0.02), travel-weather ($0.01), route-brief ($0.02), trip-planner ($0.03)
+Examples: destination-brief ($0.02), travel-weather ($0.02), route-brief ($0.02), trip-planner ($0.03)
 Details: https://xynaptic.io/llms-full.txt#travel-tourism
 
 ### Developer Tools — 6 services
