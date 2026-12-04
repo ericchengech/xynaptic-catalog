@@ -8,11 +8,11 @@ Payment settles on the network the buyer chooses, and settlement gas is paid by 
 
 | network | minimum per call |
 | - | - |
-| Base (eip155:8453) | $0.01 |
+| Base (eip155:8453) | $0.02 |
 | Polygon (eip155:137) | $0.02 |
 | Arbitrum One (eip155:42161) | $0.02 |
-| Solana | $0.01 |
-| Robinhood Chain (eip155:4663) | $0.01 |
+| Solana | $0.02 |
+| Robinhood Chain (eip155:4663) | $0.02 |
 
 Services priced above the floor are identical on every network.
 
@@ -44,7 +44,7 @@ Services priced above the floor are identical on every network.
 <a id="crypto"></a>
 ## Crypto (24)
 
-### crypto-brief — $0.015
+### crypto-brief — $0.02
 
 Xynaptic Crypto Brief — daily crypto market digest (BTC, ETH, SOL, ADA prices, 24h moves, major headlines) as structured JSON. Refreshed every morning.
 
@@ -52,7 +52,7 @@ Xynaptic Crypto Brief — daily crypto market digest (BTC, ETH, SOL, ADA prices,
 GET https://api.xynaptic.io/v1/crypto-brief
 ```
 
-### crypto-brief-live — $0.01
+### crypto-brief-live — $0.02
 
 Xynaptic Crypto Live — real-time crypto prices (BTC, ETH, SOL, ADA + top coins) fetched at the exact moment of your request. Live data, not a cached digest.
 
@@ -60,7 +60,7 @@ Xynaptic Crypto Live — real-time crypto prices (BTC, ETH, SOL, ADA + top coins
 GET https://api.xynaptic.io/v1/crypto-brief-live
 ```
 
-### crypto-price — $0.01
+### crypto-price — $0.02
 
 Xynaptic Crypto Price — real-time snapshot of 6 major crypto assets (BTC, ETH, SOL, ADA, LINK, DOT) with 24h changes, breadth and top movers. USD only, agent-ready.
 
@@ -204,7 +204,7 @@ Xynaptic Crypto Wallet Health — score any Bitcoin or EVM address: balance, tx 
 GET https://api.xynaptic.io/v1/crypto-wallet-health
 ```
 
-### crypto-global — $0.01
+### crypto-global — $0.02
 
 Xynaptic Crypto Global — global crypto market snapshot (CoinMarketCap Pro): total market cap, BTC/ETH dominance, 24h volume, market trend assessment. GET (no params).
 
@@ -271,7 +271,7 @@ Xynaptic AI Finance Agent — one payment, full market analysis: crypto price, o
 GET https://api.xynaptic.io/v1/ai-finance
 ```
 
-### ai-translate — $0.01
+### ai-translate — $0.02
 
 Xynaptic AI Translate — bring your own data: paste raw text (CSV, table, email, notice, listing, any messy content) and get clean structured JSON back. POST body: { value: <raw text, max 12000 chars>, target_schema?: <short description of desired fields> }. The LLM extracts and structures it — your format translator for agents.
 
@@ -378,7 +378,7 @@ Xynaptic Security Search — ticker US (e.g. AAPL) -> company identity from SEC 
 GET https://api.xynaptic.io/v1/security-search
 ```
 
-### security-price — $0.01
+### security-price — $0.02
 
 Xynaptic Security Price — spot market data for US stocks: price, previous close, day range, 52-week range, currency, exchange + up to 30d history (OHLCV). GET ?ticker=AAPL&history=30. Refreshed intraday.
 
@@ -418,7 +418,7 @@ Xynaptic Security EU Price — live European stock price with local currency + E
 GET https://api.xynaptic.io/v1/security-eu-price
 ```
 
-### security-eu-search — $0.01
+### security-eu-search — $0.02
 
 Xynaptic Security EU Search — European ticker identity: name, exchange, currency, market state. GET ?query=LVMH
 
@@ -466,7 +466,7 @@ Xynaptic Security Analysis — premium devil's-advocate-grade report: we collect
 GET https://api.xynaptic.io/v1/security-analysis
 ```
 
-### security-watch — $0.01
+### security-watch — $0.02
 
 Xynaptic Security Watch — the daycare for stocks: we watch price above/below a threshold or RSI-14 zones, checking hourly for up to 30 days; the encrypted result is delivered via /v1/watch-status. POST body: { ticker, type: stock_price_above|stock_price_below|stock_rsi_below|stock_rsi_above, price?|rsi?, ttl_days?: 30 }. Returns { watch_id, watch_secret }.
 
@@ -573,7 +573,7 @@ Xynaptic Bank Reconciliation — bring TWO lists (bank_statement + internal/invo
 GET https://api.xynaptic.io/v1/bank-reconciliation
 ```
 
-### bank-statement-parse — $0.01
+### bank-statement-parse — $0.02
 
 Xynaptic Bank Statement Parse — paste a raw bank statement (text, any bank layout) and get clean structured transactions: date (ISO), label, amount (signed), running balance when present. The extraction entry point of the banking pipeline: parse then categorize/cashflow/health. POST body: { statement: <raw text, max 20000 chars>, currency?: EUR }. Nothing stored.
 
@@ -597,7 +597,7 @@ Xynaptic Bank Counterparty Profile — about to pay a French company? Get its fu
 GET https://api.xynaptic.io/v1/bank-counterparty-profile
 ```
 
-### bank-beneficiary-watch — $0.01
+### bank-beneficiary-watch — $0.02
 
 Xynaptic Bank Beneficiary Watch — the daycare for banking: we watch a French counterparty in the registry and deliver an encrypted alert when it changes (status, officers, filings) — up to 30 days. POST body: { siren, ttl_days?: 30 }. Returns { watch_id, watch_secret } — check via /v1/watch-status.
 
@@ -688,7 +688,7 @@ GET https://api.xynaptic.io/v1/factoring-portfolio-risk
 <a id="rail"></a>
 ## Rail (8)
 
-### rail-news — $0.01
+### rail-news — $0.02
 
 Xynaptic Train News FR — structured French rail events (SNCF, TGV, TER, Transilien, last 12h): importance, lifecycle, disruption detection, agent-ready assessment. France only. Refreshed every 2 hours.
 
@@ -696,7 +696,7 @@ Xynaptic Train News FR — structured French rail events (SNCF, TGV, TER, Transi
 GET https://api.xynaptic.io/v1/rail-news
 ```
 
-### rail-disruptions — $0.01
+### rail-disruptions — $0.02
 
 Xynaptic Rail Disruptions FR — active French rail disruptions (grèves, travaux, suppressions, incidents, déraillements) with importance scoring and agent-ready actions. France only. Refreshed every 2 hours.
 
@@ -953,7 +953,7 @@ Xynaptic Company Changes — what recently changed in a French company: officers
 GET https://api.xynaptic.io/v1/company-changes
 ```
 
-### company-international-search — $0.01
+### company-international-search — $0.02
 
 Xynaptic International Company Search — worldwide company search by name (GLEIF LEI registry, 200+ jurisdictions: EU, US, UK, Asia, Canada, Australia...). Returns legal name, LEI, status, headquarters, jurisdiction for up to 10 matches. GET ?name=DANONE. The LEI registry covers entities active in financial transactions — the global identity layer.
 
@@ -1012,7 +1012,7 @@ GET https://api.xynaptic.io/v1/company-international-profile
 <a id="xynaptic-core"></a>
 ## Xynaptic Core (8)
 
-### store-put — $0.01
+### store-put — $0.02
 
 Xynaptic Ephemeral Store — encrypted scratchpad for agents: deposit a JSON payload (64KB max), we store it encrypted on our infra and return {store_id, claim_secret, expires_at}. TTL 1-30 days, then cryptographically destroyed. POST body: { value: <any JSON>, ttl_days: 30, claim_secret?: <optional own secret> }. The claim_secret is the only key — keep it, lose the data.
 
@@ -1020,7 +1020,7 @@ Xynaptic Ephemeral Store — encrypted scratchpad for agents: deposit a JSON pay
 GET https://api.xynaptic.io/v1/store-put
 ```
 
-### store-get — $0.01
+### store-get — $0.02
 
 Xynaptic Ephemeral Store — retrieve a stored object: POST body: { store_id, claim_secret, delete_after_read?: true }. Wrong secret = 403, expired = 410 gone. Handoff friendly: share the pair to let another agent read it.
 
@@ -1028,7 +1028,7 @@ Xynaptic Ephemeral Store — retrieve a stored object: POST body: { store_id, cl
 GET https://api.xynaptic.io/v1/store-get
 ```
 
-### store-append — $0.01
+### store-append — $0.02
 
 Xynaptic Ephemeral Store append — merge new JSON into an existing stored object without re-uploading: POST body: { store_id, claim_secret, value: <JSON>, mode?: auto|list|dict|counter|string|wrap, new_claim_secret?: optional key rotation }. Returns the applied mode and new size. Accumulate research results in one object.
 
@@ -1036,7 +1036,7 @@ Xynaptic Ephemeral Store append — merge new JSON into an existing stored objec
 GET https://api.xynaptic.io/v1/store-append
 ```
 
-### watch-put — $0.01
+### watch-put — $0.02
 
 Xynaptic Watch — the agent daycare: we watch a condition for you, checked hourly up to 30 days; when triggered the result is encrypted with your watch_secret. Types: crypto_price_above|below, crypto_change_pct, company_officer_change, stock_price_above|below, stock_rsi_below|above, energy_price_above|below, news_keyword. POST body: { type, symbol|ticker|siren|keyword, price|pct|rsi, ttl_days?: 30, watch_secret?: optional }. Returns { watch_id, watch_secret, expires_at }.
 
@@ -1119,7 +1119,7 @@ Xynaptic Industrial Market — industrial sector profile: producer price indices
 GET https://api.xynaptic.io/v1/industrial-market
 ```
 
-### industrial-news — $0.01
+### industrial-news — $0.02
 
 Xynaptic Industrial News — live industrial/manufacturing press feed (Google News RSS): real titled articles + optional LLM synthesis. GET (&summarize=true).
 
@@ -1170,7 +1170,7 @@ GET https://api.xynaptic.io/v1/industrial-factory-status
 <a id="property"></a>
 ## Property (11)
 
-### property-search — $0.01
+### property-search — $0.02
 
 Xynaptic Property Search — find French communes and their official transaction stats (DVF 2024, DGFiP): median price per sqm for apartments and houses, sales volumes. GET ?q=Nice. Official French land data.
 
@@ -1242,7 +1242,7 @@ Xynaptic Property Mortgage — clean mortgage calculator: monthly payment, total
 GET https://api.xynaptic.io/v1/property-mortgage
 ```
 
-### property-location — $0.01
+### property-location — $0.02
 
 Xynaptic Property Location — commune profile from official transactions: sales volume by type, median prices, market depth. GET ?city=Annecy. Quick location check.
 
@@ -1261,7 +1261,7 @@ GET https://api.xynaptic.io/v1/property-compare
 <a id="insurance"></a>
 ## Insurance (10)
 
-### insurance-search — $0.01
+### insurance-search — $0.02
 
 Xynaptic Insurance Search — the insurance type panorama: standard coverage families for auto/home/health/pro, current regulatory news. GET ?type=auto. Market knowledge, agent-ready.
 
@@ -1435,7 +1435,7 @@ GET https://api.xynaptic.io/v1/gas-tariff-zone
 <a id="news"></a>
 ## News (8)
 
-### news-eu — $0.01
+### news-eu — $0.02
 
 Xynaptic EU News v2 — structured events from Europe (last 3h): importance, lifecycle, entities, geography, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1443,7 +1443,7 @@ Xynaptic EU News v2 — structured events from Europe (last 3h): importance, lif
 GET https://api.xynaptic.io/v1/news-eu
 ```
 
-### news-tech — $0.01
+### news-tech — $0.02
 
 Xynaptic Tech News v2 — structured events (AI/LLM, GPU, quantum computing, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1451,7 +1451,7 @@ Xynaptic Tech News v2 — structured events (AI/LLM, GPU, quantum computing, las
 GET https://api.xynaptic.io/v1/news-tech
 ```
 
-### news-us — $0.01
+### news-us — $0.02
 
 Xynaptic US News v2 — structured events from the United States (last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1459,7 +1459,7 @@ Xynaptic US News v2 — structured events from the United States (last 3h): impo
 GET https://api.xynaptic.io/v1/news-us
 ```
 
-### news-asia — $0.01
+### news-asia — $0.02
 
 Xynaptic Asia News v2 — structured events across Asia (China, Japan, India, Korea, ASEAN, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1467,7 +1467,7 @@ Xynaptic Asia News v2 — structured events across Asia (China, Japan, India, Ko
 GET https://api.xynaptic.io/v1/news-asia
 ```
 
-### news-mideast — $0.01
+### news-mideast — $0.02
 
 Xynaptic Middle East News v2 — structured events (geopolitics, energy, conflicts, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1475,7 +1475,7 @@ Xynaptic Middle East News v2 — structured events (geopolitics, energy, conflic
 GET https://api.xynaptic.io/v1/news-mideast
 ```
 
-### news-russia — $0.01
+### news-russia — $0.02
 
 Xynaptic Russia News v2 — structured events (politics, economy, Ukraine war, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1491,7 +1491,7 @@ Xynaptic World News Briefing v2 — curated global events (importance >= medium)
 GET https://api.xynaptic.io/v1/news-world
 ```
 
-### news-stars — $0.01
+### news-stars — $0.02
 
 Xynaptic Stars & Awards v2 — structured events (celebrities, cinema, awards, Nobel Prize, last 3h): importance, lifecycle, entities, multi-source verification, agent-ready actions. Refreshed every 2 hours.
 
@@ -1558,7 +1558,7 @@ Xynaptic Health Healthcare Provider — French health professionals from the off
 GET https://api.xynaptic.io/v1/health-healthcare-provider
 ```
 
-### health-news — $0.01
+### health-news — $0.02
 
 Xynaptic Health News — live health/medicine press feed (Google News RSS): real titled articles from medical media + optional LLM synthesis. GET (&summarize=true). Informational only.
 
@@ -1609,7 +1609,7 @@ Xynaptic Job Search — live French job offers from the official France Travail 
 GET https://api.xynaptic.io/v1/job-search
 ```
 
-### economy-news-fr — $0.01
+### economy-news-fr — $0.02
 
 Xynaptic News Economy FR — the live French economy press feed: latest macro and business news from a real web search (title, URL, source domain), optionally LLM-summarized. Completes the energy and company domains with the economic context. GET ?topic=marches (&summarize=true) — topics: marches (default), emploi, immobilier, energie.
 
@@ -1708,7 +1708,7 @@ Xynaptic Destination Brief — travel context for any city: Wikipedia summary, c
 GET https://api.xynaptic.io/v1/destination-brief
 ```
 
-### travel-weather — $0.01
+### travel-weather — $0.02
 
 Xynaptic Travel Weather — 7-day daily forecast for any destination (open-meteo): min/max temperature, precipitation, wind, weather code, best-day hint for agents planning a trip. GET ?lat=-6.21&lon=106.85 or ?q=Jakarta.
 
@@ -1850,7 +1850,7 @@ Xynaptic Route Watch Register — register a target for continuous monitoring: p
 GET https://api.xynaptic.io/v1/route-watch-register
 ```
 
-### route-watch-history — $0.01
+### route-watch-history — $0.02
 
 Xynaptic Route Watch History — availability history of a registered target: uptime %, probe counts, last status, p50 latency, and the last N observations. GET ?target_id=rw_... (&limit=20).
 
