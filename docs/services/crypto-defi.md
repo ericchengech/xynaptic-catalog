@@ -8,7 +8,7 @@
 
 ---
 
-## `crypto-brief` — $0.015
+## `crypto-brief` — $0.02
 
 `GET https://api.xynaptic.io/v1/crypto-brief`
 
@@ -20,14 +20,14 @@ Xynaptic Crypto Brief — daily crypto market digest (BTC, ETH, SOL, ADA prices,
 
 ```
 GET https://api.xynaptic.io/v1/crypto-brief
--> 402 Payment Required (price: $0.015)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `crypto-brief-live` — $0.01
+## `crypto-brief-live` — $0.02
 
 `GET https://api.xynaptic.io/v1/crypto-brief-live`
 
@@ -39,14 +39,14 @@ Xynaptic Crypto Live — real-time crypto prices (BTC, ETH, SOL, ADA + top coins
 
 ```
 GET https://api.xynaptic.io/v1/crypto-brief-live
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `crypto-price` — $0.01
+## `crypto-price` — $0.02
 
 `GET https://api.xynaptic.io/v1/crypto-price`
 
@@ -58,7 +58,7 @@ Xynaptic Crypto Price — real-time snapshot of 6 major crypto assets (BTC, ETH,
 
 ```
 GET https://api.xynaptic.io/v1/crypto-price
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
@@ -388,7 +388,7 @@ GET https://api.xynaptic.io/v1/crypto-wallet-health (address + chain)
 
 ---
 
-## `crypto-global` — $0.01
+## `crypto-global` — $0.02
 
 `GET https://api.xynaptic.io/v1/crypto-global` — `(marche crypto global CMC)`
 
@@ -400,7 +400,7 @@ Xynaptic Crypto Global — global crypto market snapshot (CoinMarketCap Pro): to
 
 ```
 GET https://api.xynaptic.io/v1/crypto-global (marche crypto global CMC)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

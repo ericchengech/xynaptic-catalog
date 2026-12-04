@@ -159,7 +159,7 @@ POST https://api.xynaptic.io/v1/ai-finance (asset + question?)
 
 ---
 
-## `ai-translate` — $0.01
+## `ai-translate` — $0.02
 
 `POST https://api.xynaptic.io/v1/ai-translate` — messy text in, structured JSON out.
 
@@ -187,7 +187,7 @@ HTTP/2 402
 PAYMENT-REQUIRED: <base64 JSON>
 ```
 
-The 402 body is an x402 **v2** challenge (`"x402Version":2`) with three `accepts` entries — Base (`eip155:8453`), Polygon (`eip155:137`) and Solana (`solana:5eykt4...`) — each `"scheme":"exact"`, `"amount":"10000"` atomic USDC (6 decimals) = **$0.01**. Sign with any x402 client, retry the same request with the `PAYMENT-SIGNATURE` header, and the `200` body follows the shape below.
+The 402 body is an x402 **v2** challenge (`"x402Version":2`) with three `accepts` entries — Base (`eip155:8453`), Polygon (`eip155:137`) and Solana (`solana:5eykt4...`) — each `"scheme":"exact"`, `"amount":"10000"` atomic USDC (6 decimals) = **$0.02**. Sign with any x402 client, retry the same request with the `PAYMENT-SIGNATURE` header, and the `200` body follows the shape below.
 
 **Response shape.**
 

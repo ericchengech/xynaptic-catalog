@@ -16,7 +16,7 @@
 | `wallet-watch` | $12 | `/v1/wallet-watch` | continuous monitoring of an EVM or Solana wallet: balance and value, inbound/outbound transfers, token approvals granted, and alerts on suspicious pat |
 | `route-watch` | $0.02 | `/v1/route-watch` | one-shot availability probe of any third-party HTTPS API (the service behind the route-watch idea). Returns status code, verdict (up/degraded/down), l |
 | `route-watch-register` | $0.5 | `/v1/route-watch-register` | register a target for continuous monitoring: probed every 2 hours for up to 30 days, history kept so you can query uptime and latency trends. POST bod |
-| `route-watch-history` | $0.01 | `/v1/route-watch-history` | availability history of a registered target: uptime %, probe counts, last status, p50 latency, and the last N observations. GET ?target_id=rw_... (&li |
+| `route-watch-history` | $0.02 | `/v1/route-watch-history` | availability history of a registered target: uptime %, probe counts, last status, p50 latency, and the last N observations. GET ?target_id=rw_... (&li |
 
 ## How to use
 

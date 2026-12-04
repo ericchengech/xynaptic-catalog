@@ -8,7 +8,7 @@
 
 ---
 
-## `news-eu` — $0.01
+## `news-eu` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-eu`
 
@@ -20,14 +20,14 @@ Xynaptic EU News v2 — structured events from Europe (last 3h): importance, lif
 
 ```
 GET https://api.xynaptic.io/v1/news-eu
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `news-tech` — $0.01
+## `news-tech` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-tech`
 
@@ -39,14 +39,14 @@ Xynaptic Tech News v2 — structured events (AI/LLM, GPU, quantum computing, las
 
 ```
 GET https://api.xynaptic.io/v1/news-tech
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `news-us` — $0.01
+## `news-us` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-us`
 
@@ -58,14 +58,14 @@ Xynaptic US News v2 — structured events from the United States (last 3h): impo
 
 ```
 GET https://api.xynaptic.io/v1/news-us
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `news-asia` — $0.01
+## `news-asia` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-asia`
 
@@ -77,14 +77,14 @@ Xynaptic Asia News v2 — structured events across Asia (China, Japan, India, Ko
 
 ```
 GET https://api.xynaptic.io/v1/news-asia
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `news-mideast` — $0.01
+## `news-mideast` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-mideast`
 
@@ -96,14 +96,14 @@ Xynaptic Middle East News v2 — structured events (geopolitics, energy, conflic
 
 ```
 GET https://api.xynaptic.io/v1/news-mideast
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `news-russia` — $0.01
+## `news-russia` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-russia`
 
@@ -115,7 +115,7 @@ Xynaptic Russia News v2 — structured events (politics, economy, Ukraine war, l
 
 ```
 GET https://api.xynaptic.io/v1/news-russia
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
@@ -141,7 +141,7 @@ GET https://api.xynaptic.io/v1/news-world
 
 ---
 
-## `news-stars` — $0.01
+## `news-stars` — $0.02
 
 `GET https://api.xynaptic.io/v1/news-stars`
 
@@ -153,7 +153,7 @@ Xynaptic Stars & Awards v2 — structured events (celebrities, cinema, awards, N
 
 ```
 GET https://api.xynaptic.io/v1/news-stars
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

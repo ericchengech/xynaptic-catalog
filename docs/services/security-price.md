@@ -3,13 +3,13 @@
 **Spot market data for US stocks: price, previous close, day range, 52-week range, currency, exchange + up to 30d history (OHLCV). Refreshed intraday.**
 
 - **Route**: `GET https://api.xynaptic.io/v1/security-price?ticker=AAPL&history=30`
-- **Price**: $0.01 per call
+- **Price**: $0.02 per call
 - **Required parameter**: `ticker` (US ticker, e.g. `AAPL`) — without it: `400 {"error":"param required: ?ticker="}`
 - **Optional parameter**: `history` (up to 30 days of OHLCV)
 
 ```bash
 curl -s "https://api.xynaptic.io/v1/security-price?ticker=AAPL"
-# -> 402 Payment Required (x402 v2 challenge, price: $0.01)
+# -> 402 Payment Required (x402 v2 challenge, price: $0.02)
 # -> sign & retry with PAYMENT-SIGNATURE header -> 200
 ```
 

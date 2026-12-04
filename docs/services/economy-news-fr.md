@@ -3,12 +3,12 @@
 **Live French economy press feed: latest macro and business news from a real web search (title, URL, source domain), optionally LLM-summarized.**
 
 - **Route**: `GET https://api.xynaptic.io/v1/economy-news-fr?topic=marches&summarize=true`
-- **Price**: $0.01 per call
+- **Price**: $0.02 per call
 - **Optional parameters**: `topic` — `marches` (default), `emploi`, `immobilier`, `energie`; `summarize=true` for LLM summarization
 
 ```bash
 curl -s "https://api.xynaptic.io/v1/economy-news-fr?topic=marches"
-# -> 402 Payment Required (x402 v2 challenge, price: $0.01)
+# -> 402 Payment Required (x402 v2 challenge, price: $0.02)
 # -> sign & retry with PAYMENT-SIGNATURE header -> 200
 ```
 

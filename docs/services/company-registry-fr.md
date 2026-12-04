@@ -217,7 +217,7 @@ GET https://api.xynaptic.io/v1/company-changes
 
 ---
 
-## `company-international-search` — $0.01
+## `company-international-search` — $0.02
 
 `GET https://api.xynaptic.io/v1/company-international-search` — `(name)`
 
@@ -229,7 +229,7 @@ Xynaptic International Company Search — worldwide company search by name (GLEI
 
 ```
 GET https://api.xynaptic.io/v1/company-international-search (name)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

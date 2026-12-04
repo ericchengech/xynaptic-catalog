@@ -8,7 +8,7 @@
 
 ---
 
-## `property-search` — $0.01
+## `property-search` — $0.02
 
 `GET https://api.xynaptic.io/v1/property-search` — `(q)`
 
@@ -20,7 +20,7 @@ Xynaptic Property Search — find French communes and their official transaction
 
 ```
 GET https://api.xynaptic.io/v1/property-search (q)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
@@ -179,7 +179,7 @@ GET https://api.xynaptic.io/v1/property-mortgage (amount + rate? + years?)
 
 ---
 
-## `property-location` — $0.01
+## `property-location` — $0.02
 
 `GET https://api.xynaptic.io/v1/property-location` — `(city)`
 
@@ -191,7 +191,7 @@ Xynaptic Property Location — commune profile from official transactions: sales
 
 ```
 GET https://api.xynaptic.io/v1/property-location (city)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

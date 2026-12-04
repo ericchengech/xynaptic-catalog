@@ -27,7 +27,7 @@ GET https://api.xynaptic.io/v1/destination-brief (q + lang?)
 
 ---
 
-## `travel-weather` — $0.01
+## `travel-weather` — $0.02
 
 `GET https://api.xynaptic.io/v1/travel-weather` — `(lat+lon ou q)`
 
@@ -39,7 +39,7 @@ Xynaptic Travel Weather — 7-day daily forecast for any destination (open-meteo
 
 ```
 GET https://api.xynaptic.io/v1/travel-weather (lat+lon ou q)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

@@ -8,7 +8,7 @@
 - `POST /v1/route-watch-register` `{ "url": "https://..." }` — $0.50
   Registers a target for 30 days and **takes the first observation immediately**.
   Returns `target_id` (`rw_…`), an expiry date, and a 2-hour probe interval.
-- `GET /v1/route-watch-history?target_id=rw_…&limit=20` — $0.01
+- `GET /v1/route-watch-history?target_id=rw_…&limit=20` — $0.02
   Availability history: probe count, uptime %, last status, p50 latency and the last N observations.
   If the newest observation is older than 2 hours, the call **probes the target again** and appends
   it to the history before answering (no cron dependency).

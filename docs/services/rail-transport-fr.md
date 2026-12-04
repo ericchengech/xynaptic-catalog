@@ -8,7 +8,7 @@
 
 ---
 
-## `rail-news` — $0.01
+## `rail-news` — $0.02
 
 `GET https://api.xynaptic.io/v1/rail-news`
 
@@ -20,14 +20,14 @@ Xynaptic Train News FR — structured French rail events (SNCF, TGV, TER, Transi
 
 ```
 GET https://api.xynaptic.io/v1/rail-news
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `rail-disruptions` — $0.01
+## `rail-disruptions` — $0.02
 
 `GET https://api.xynaptic.io/v1/rail-disruptions`
 
@@ -39,7 +39,7 @@ Xynaptic Rail Disruptions FR — active French rail disruptions (grèves, travau
 
 ```
 GET https://api.xynaptic.io/v1/rail-disruptions
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

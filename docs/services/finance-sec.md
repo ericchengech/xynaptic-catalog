@@ -27,7 +27,7 @@ GET https://api.xynaptic.io/v1/security-search (ticker)
 
 ---
 
-## `security-price` — $0.01
+## `security-price` — $0.02
 
 `GET https://api.xynaptic.io/v1/security-price` — `(ticker + history?)`
 
@@ -39,7 +39,7 @@ Xynaptic Security Price — spot market data for US stocks: price, previous clos
 
 ```
 GET https://api.xynaptic.io/v1/security-price (ticker + history?)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
@@ -122,7 +122,7 @@ GET https://api.xynaptic.io/v1/security-eu-price (ticker)
 
 ---
 
-## `security-eu-search` — $0.01
+## `security-eu-search` — $0.02
 
 `GET https://api.xynaptic.io/v1/security-eu-search` — `(query)`
 
@@ -134,7 +134,7 @@ Xynaptic Security EU Search — European ticker identity: name, exchange, curren
 
 ```
 GET https://api.xynaptic.io/v1/security-eu-search (query)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
@@ -236,7 +236,7 @@ GET https://api.xynaptic.io/v1/security-analysis (ticker)
 
 ---
 
-## `security-watch` — $0.01
+## `security-watch` — $0.02
 
 `POST https://api.xynaptic.io/v1/security-watch` — `(ticker + type + price|rsi)`
 
@@ -248,7 +248,7 @@ Xynaptic Security Watch — the daycare for stocks: we watch price above/below a
 
 ```
 POST https://api.xynaptic.io/v1/security-watch (ticker + type + price|rsi)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

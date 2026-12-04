@@ -141,7 +141,7 @@ GET https://api.xynaptic.io/v1/health-healthcare-provider (name ou specialty + c
 
 ---
 
-## `health-news` — $0.01
+## `health-news` — $0.02
 
 `GET https://api.xynaptic.io/v1/health-news` — `(summarize?)`
 
@@ -153,7 +153,7 @@ Xynaptic Health News — live health/medicine press feed (Google News RSS): real
 
 ```
 GET https://api.xynaptic.io/v1/health-news (summarize?)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

@@ -103,7 +103,7 @@ GET https://api.xynaptic.io/v1/job-search (q + dept? + contrat? — offres d'emp
 
 ---
 
-## `economy-news-fr` — $0.01
+## `economy-news-fr` — $0.02
 
 `GET https://api.xynaptic.io/v1/economy-news-fr`
 
@@ -115,7 +115,7 @@ Xynaptic News Economy FR — the live French economy press feed: latest macro an
 
 ```
 GET https://api.xynaptic.io/v1/economy-news-fr
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

@@ -1,8 +1,8 @@
-# route-watch-history — $0.01
+# route-watch-history — $0.02
 
 > availability history of a registered target: uptime %, probe counts, last status, p50 latency, and the last N observations. GET ?target_id=rw_... (&limit=20).
 
-**Price:** $0.01 per call, paid in USDC via x402 (Base, Polygon or Solana).
+**Price:** $0.02 per call, paid in USDC via x402 (Base, Polygon or Solana).
 **Route:** `/v1/route-watch-history`
 
 ## What it does

@@ -103,7 +103,7 @@ GET https://api.xynaptic.io/v1/industrial-market (sector?)
 
 ---
 
-## `industrial-news` — $0.01
+## `industrial-news` — $0.02
 
 `GET https://api.xynaptic.io/v1/industrial-news` — `(summarize?)`
 
@@ -115,7 +115,7 @@ Xynaptic Industrial News — live industrial/manufacturing press feed (Google Ne
 
 ```
 GET https://api.xynaptic.io/v1/industrial-news (summarize?)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

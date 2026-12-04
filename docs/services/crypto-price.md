@@ -3,12 +3,12 @@
 **Real-time snapshot of 6 major crypto assets (BTC, ETH, SOL, ADA, LINK, DOT) with 24h changes, breadth and top movers. USD only, agent-ready.**
 
 - **Route**: `GET https://api.xynaptic.io/v1/crypto-price`
-- **Price**: $0.01 per call
+- **Price**: $0.02 per call
 - **Parameters**: none
 
 ```bash
 curl -s https://api.xynaptic.io/v1/crypto-price
-# -> 402 Payment Required (x402 v2 challenge, price: $0.01)
+# -> 402 Payment Required (x402 v2 challenge, price: $0.02)
 # -> sign & retry with PAYMENT-SIGNATURE header -> 200
 ```
 

@@ -8,7 +8,7 @@
 
 ---
 
-## `store-put` — $0.01
+## `store-put` — $0.02
 
 `POST https://api.xynaptic.io/v1/store-put` — `(value + ttl)`
 
@@ -20,14 +20,14 @@ Xynaptic Ephemeral Store — encrypted scratchpad for agents: deposit a JSON pay
 
 ```
 POST https://api.xynaptic.io/v1/store-put (value + ttl)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `store-get` — $0.01
+## `store-get` — $0.02
 
 `POST https://api.xynaptic.io/v1/store-get` — `(store_id + claim_secret)`
 
@@ -39,14 +39,14 @@ Xynaptic Ephemeral Store — retrieve a stored object: POST body: { store_id, cl
 
 ```
 POST https://api.xynaptic.io/v1/store-get (store_id + claim_secret)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `store-append` — $0.01
+## `store-append` — $0.02
 
 `POST https://api.xynaptic.io/v1/store-append` — `(store_id + claim_secret + value + mode?)`
 
@@ -58,14 +58,14 @@ Xynaptic Ephemeral Store append — merge new JSON into an existing stored objec
 
 ```
 POST https://api.xynaptic.io/v1/store-append (store_id + claim_secret + value + mode?)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
 
 ---
 
-## `watch-put` — $0.01
+## `watch-put` — $0.02
 
 `POST https://api.xynaptic.io/v1/watch-put` — `(condition + ttl)`
 
@@ -77,7 +77,7 @@ Xynaptic Watch — the agent daycare: we watch a condition for you, checked hour
 
 ```
 POST https://api.xynaptic.io/v1/watch-put (condition + ttl)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

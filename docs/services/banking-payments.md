@@ -103,7 +103,7 @@ POST https://api.xynaptic.io/v1/bank-reconciliation (bank + internal)
 
 ---
 
-## `bank-statement-parse` — $0.01
+## `bank-statement-parse` — $0.02
 
 `POST https://api.xynaptic.io/v1/bank-statement-parse` — `(statement)`
 
@@ -115,7 +115,7 @@ Xynaptic Bank Statement Parse — paste a raw bank statement (text, any bank lay
 
 ```
 POST https://api.xynaptic.io/v1/bank-statement-parse (statement)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
@@ -160,7 +160,7 @@ POST https://api.xynaptic.io/v1/bank-counterparty-profile (siren)
 
 ---
 
-## `bank-beneficiary-watch` — $0.01
+## `bank-beneficiary-watch` — $0.02
 
 `POST https://api.xynaptic.io/v1/bank-beneficiary-watch` — `(siren)`
 
@@ -172,7 +172,7 @@ Xynaptic Bank Beneficiary Watch — the daycare for banking: we watch a French c
 
 ```
 POST https://api.xynaptic.io/v1/bank-beneficiary-watch (siren)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```

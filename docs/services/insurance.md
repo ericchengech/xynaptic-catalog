@@ -8,7 +8,7 @@
 
 ---
 
-## `insurance-search` — $0.01
+## `insurance-search` — $0.02
 
 `GET https://api.xynaptic.io/v1/insurance-search` — `(type?)`
 
@@ -20,7 +20,7 @@ Xynaptic Insurance Search — the insurance type panorama: standard coverage fam
 
 ```
 GET https://api.xynaptic.io/v1/insurance-search (type?)
--> 402 Payment Required (price: $0.01)
+-> 402 Payment Required (price: $0.02)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
