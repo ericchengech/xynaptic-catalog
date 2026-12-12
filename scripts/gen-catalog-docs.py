@@ -129,15 +129,27 @@ def ancre(nom):
     return re.sub(r"[^a-z0-9]+", "-", nom.lower()).strip("-")
 
 
-def bloc_prix_reseau(cat):
-    """Bloc markdown : les prix dependent du reseau depuis le 21/11 (plancher anti-gaz).
-    Source de verite = le 402. Ce bloc evite qu'un agent croie a un prix unique."""
+NOMS_RESEAUX = {"base": "Base (eip155:8453)", "polygon": "Polygon (eip155:137)",
+               "arbitrum": "Arbitrum One (eip155:42161)", "solana": "Solana",
+               "robinhood": "Robinhood Chain (eip155:4663)"}
+
+
+def planchers_par_reseau(cat):
+    """{reseau: minimum $} annonces par le catalogue servi (source = le 402)."""
     reseaux = ["base", "polygon", "arbitrum", "solana", "robinhood"]
     planchers = {}
     for r in reseaux:
         vals = [s.get("prices_by_network", {}).get(r) for s in cat.values()]
         vals = [v for v in vals if isinstance(v, (int, float)) and v > 0]
         planchers[r] = min(vals) if vals else None
+    return planchers
+
+
+def bloc_prix_reseau(cat):
+    """Bloc markdown : les prix dependent du reseau depuis le 21/11 (plancher anti-gaz).
+    Source de verite = le 402. Ce bloc evite qu'un agent croie a un prix unique."""
+    reseaux = ["base", "polygon", "arbitrum", "solana", "robinhood"]
+    planchers = planchers_par_reseau(cat)
     if not any(planchers.values()):
         return ""
     lignes = ["## Pricing by network", "",
@@ -145,9 +157,7 @@ def bloc_prix_reseau(cat):
               "Micro-priced services therefore carry a per-network floor; the exact amount is always "
               "in the 402 `accepts` array before you pay.", "",
               "| network | minimum per call |", "| - | - |"]
-    noms = {"base": "Base (eip155:8453)", "polygon": "Polygon (eip155:137)",
-            "arbitrum": "Arbitrum One (eip155:42161)", "solana": "Solana",
-            "robinhood": "Robinhood Chain (eip155:4663)"}
+    noms = NOMS_RESEAUX
     for r in reseaux:
         if planchers[r]:
             lignes.append(f"| {noms[r]} | ${planchers[r]:g} |")
@@ -291,8 +301,35 @@ def main():
     bloc_prix = bloc_prix_reseau({x["service"]: x for x in catalogue["services"]})
     texte_llms = s[:m.start()] + bloc + s[m.end():]
     # 21/11 : le bloc « Pricing by network » de llms.txt vit HORS de la zone regeneree
-    # (section « Payments », ecrite a la main). On n'y touche pas ici : l'inserer dans la zone
+    # (section « Payments », ecrite a la main). On n'y insere rien : l'inserer dans la zone
     # remplacee produisait des doublons ou tronquait les sections de domaine.
+    # 07/12 : les lignes de planchers de cette section manuelle (resume + table) sont quand
+    # meme rafraichies depuis le catalogue servi. Sinon llms.txt annonce $0.01 quand le 402
+    # preleve $0.02 depuis le plancher unique du 04/12 — vu en prod : zone regeneree alignee,
+    # entete manuelle toujours a l'ancien plancher.
+    cat_all = {x["service"]: x for x in catalogue["services"]}
+    planchers = planchers_par_reseau(cat_all)
+    if any(planchers.values()):
+        morceaux = []
+        noms_courts = {"base": "Base", "polygon": "Polygon", "arbitrum": "Arbitrum One",
+                       "solana": "Solana", "robinhood": "Robinhood Chain"}
+        for r in ("base", "polygon", "arbitrum", "solana", "robinhood"):
+            if planchers.get(r):
+                morceaux.append(noms_courts[r] + ": minimum $" + str(planchers[r]))
+        sommaire = "  - " + " · ".join(morceaux)
+        av = texte_llms
+        texte_llms = re.sub(r"(?m)^  - Base: minimum .*$",
+                            sommaire, texte_llms, count=1)
+        for r in ("base", "polygon", "arbitrum", "solana", "robinhood"):
+            if not planchers.get(r):
+                continue
+            texte_llms = re.sub(
+                r"(?m)^\| " + re.escape(NOMS_RESEAUX[r]) + r" \| \$[0-9.]+ \|$",
+                lambda m, r=r: "| " + NOMS_RESEAUX[r] + " | $" + str(planchers[r]) + " |",
+                texte_llms, count=1)
+        if texte_llms != av:
+            rapports.append(("~", "llms.txt (planchers de la section Payments)"))
+            change = True
     change |= remplacer_fichier(p, texte_llms, rapports)
 
     p = os.path.join(DEPOT, "llms-full.txt")
