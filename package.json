@@ -14,7 +14,8 @@
     "catalog:check": "python3 scripts/gen-catalog-docs.py --check",
     "catalog:sync": "python3 scripts/gen-catalog-docs.py",
     "test:counters": "python3 scripts/test-doc-counters.py",
-    "test:docsync": "python3 scripts/test-doc-reproducible.py"
+    "test:docsync": "python3 scripts/test-doc-reproducible.py",
+    "test:prixsync": "python3 scripts/test-prix-sync.py"
   },
   "type": "commonjs",
   "keywords": [
