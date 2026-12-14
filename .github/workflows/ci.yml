@@ -37,6 +37,11 @@ jobs:
       - name: Coherence des compteurs de documentation
         run: python3 scripts/test-doc-counters.py
 
+      # Hors ligne et deterministe : lance le pont avec un endpoint mort pour
+      # forcer la liste de secours, puis compare version et prix annonces au depot.
+      - name: Version et prix annonces par le pont MCP
+        run: python3 scripts/test-mcp-fallback.py
+
       # Ce controle interroge le catalogue en production et la page /docs :
       # il peut echouer sur un hoquet reseau, sans que le depot soit en cause.
       - name: Depot aligne sur le catalogue live

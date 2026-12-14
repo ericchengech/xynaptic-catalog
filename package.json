@@ -15,6 +15,7 @@
     "catalog:sync": "python3 scripts/gen-catalog-docs.py",
     "test:counters": "python3 scripts/test-doc-counters.py",
     "test:docsync": "python3 scripts/test-doc-reproducible.py",
+    "test:fallback": "python3 scripts/test-mcp-fallback.py",
     "test:prixsync": "python3 scripts/test-prix-sync.py"
   },
   "type": "commonjs",

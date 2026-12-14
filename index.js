@@ -8,7 +8,10 @@
 "use strict";
 const readline = require("readline");
 const ENDPOINT = process.env.XYNAPTIC_MCP_ENDPOINT || "https://mcp.xynaptic.io/mcp";
-const VERSION = "1.3.17";
+// Version = celle du paquet, jamais une copie : la constante en dur annoncait
+// encore 1.3.17 quand package.json etait en 1.3.19 (serverInfo.version mentait
+// aux clients MCP). package.json est toujours publie, source comme npm.
+const VERSION = require("./package.json").version;
 
 const rl = readline.createInterface({ input: process.stdin, terminal: false });
 let pending = 0;
@@ -35,7 +38,7 @@ const OUTILS_SECOURS = [
   },
   {
     name: "crypto-price",
-    description: "Xynaptic Crypto Price - real-time snapshot of 6 major crypto assets (BTC, ETH, SOL, ADA, LINK, DOT) with 24h changes. [price: $0.010 per call, x402/USDC]",
+    description: "Xynaptic Crypto Price - real-time snapshot of 6 major crypto assets (BTC, ETH, SOL, ADA, LINK, DOT) with 24h changes. [price: $0.02 per call, x402/USDC]",
     inputSchema: { type: "object", properties: { params: { type: "object", description: "optional query parameters" } } },
   },
 ];
