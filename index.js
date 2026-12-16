@@ -59,10 +59,15 @@ async function poster(body, timeoutMs) {
     "Accept": "application/json, text/event-stream",
   };
   if (process.env.XYNAPTIC_SUB_KEY) headers["X-SUB-KEY"] = process.env.XYNAPTIC_SUB_KEY;
+  // 16/12 : Ryan Gillespie (Optitransfer) a montre qu une redirection vers un autre
+  // domaine renvoyait le POST avec X-SUB-KEY a l origine de destination — fetch suit les
+  // redirections par defaut. L endpoint est fixe : une 3xx n est jamais legitime ici.
   const res = await fetch(ENDPOINT, {
     method: "POST", headers, body: JSON.stringify(body),
+    redirect: "error",
     signal: AbortSignal.timeout(timeoutMs || 60000),
   });
+  if (res.redirected) throw new Error("redirection inattendue de l'endpoint : refuse de suivre");
   const text = await res.text();
   const m = text.match(/data: ?(\{.*\})/);
   return m ? JSON.parse(m[1]) : JSON.parse(text);
