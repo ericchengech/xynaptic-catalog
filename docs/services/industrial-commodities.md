@@ -214,3 +214,60 @@ GET https://api.xynaptic.io/v1/industrial-factory-status
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
+
+---
+
+## `industrial-trade-price` — $0.03
+
+`GET https://api.xynaptic.io/v1/industrial-trade-price` — `(product, origin)`
+
+**What it does.**
+
+Xynaptic Industrial Trade Price — monthly unit value of EU imports by product and country of origin, from Eurostat Comext (customs value divided by net mass, EUR per tonne). Eleven months of history, with the monthly tonnage published alongside every price so a thin month cannot pass for a market. Public source, redistributable under attribution. Not a market assessment: a customs code mixes grades, and Chinese steel volumes are reduced by anti-dumping duties.
+
+**How to use.**
+
+```
+GET https://api.xynaptic.io/v1/industrial-trade-price?product=7208&origin=CN
+-> 402 Payment Required (price: $0.03)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: monthly unit values, tonnage, coverage and caveats
+```
+
+---
+
+## `industrial-material-series` — $0.50
+
+`GET https://api.xynaptic.io/v1/industrial-material-series` — `(series_id)`
+
+**What it does.**
+
+Twelve months of history for one material series, by origin: the published value, its USD conversion with the ECB reference rate and the rate date, the 12-month median, min and max. Fixed depth of twelve months — the price is the analysis, not a quote. Coverage block states what is and is not published.
+
+**How to use.**
+
+```
+GET https://api.xynaptic.io/v1/industrial-material-series?series_id=steel.HRC.in
+-> 402 Payment Required (price: $0.50)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: series, points (EUR + USD + fx_rate + fx_date), stats, coverage
+```
+
+---
+
+## `industrial-material-compare` — $1.00
+
+`GET https://api.xynaptic.io/v1/industrial-material-compare` — `(series_prefix)`
+
+**What it does.**
+
+One material, every origin we cover, compared over twelve months: latest price per origin, 12-month median, the gap to the cheapest and the ranking a buyer needs to choose a supplier. The decision product for procurement.
+
+**How to use.**
+
+```
+GET https://api.xynaptic.io/v1/industrial-material-compare?series_prefix=steel.HRC
+-> 402 Payment Required (price: $1.00)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: origins, ranking, cheapest, spread_pct_vs_cheapest, coverage
+```

@@ -64,7 +64,7 @@ Payment settles on the network the buyer chooses, and settlement gas is paid by 
 Services priced above the floor are identical on every network.
 
 
-## Services by domain — overview (220 total)
+## Services by domain — overview (223 total)
 
 ### Crypto — 24 services
 Examples: crypto-brief ($0.02), crypto-brief-live ($0.02), crypto-price ($0.02), crypto-market ($0.02)
@@ -141,6 +141,13 @@ Details: https://xynaptic.io/llms-full.txt#developer-tools
 ### Audit & Security — 9 services
 Examples: mcp-audit ($0.5), repo-security-audit ($0.5), repo-security-audit-large ($2), domain-ownership-proof ($0.25)
 Details: https://xynaptic.io/llms-full.txt#audit-security
+
+### Newly deployed — not yet categorised — 3 services
+Live and paid, but not yet placed in a domain on https://xynaptic.io/docs. Discovery must never hide a working endpoint: this block existing means a surface is behind the catalogue.
+
+- industrial-trade-price ($0.03) — /v1/industrial-trade-price
+- industrial-material-series ($0.5) — /v1/industrial-material-series
+- industrial-material-compare ($1) — /v1/industrial-material-compare
 ## Notes for AI assistants
 - This llms.txt is the map (short). For full details use llms-full.txt
 - Prefer ticket-status (free) to test connectivity

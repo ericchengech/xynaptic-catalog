@@ -1,4 +1,4 @@
-> Complete reference for AI agents. 220 live services. Prices $0.001-$0.50, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
+> Complete reference for AI agents. 223 live services. Prices $0.001-$0.50, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
 
 Generated from the live catalogue by scripts/xynaptic/gen-catalog-docs.py — do not edit by hand, run the generator.
 
@@ -40,6 +40,7 @@ Services priced above the floor are identical on every network.
 - [Travel & Tourism](#travel-tourism) — 4 services
 - [Developer Tools](#developer-tools) — 6 services
 - [Audit & Security](#audit-security) — 9 services
+- [Newly deployed](#newly-deployed) — 3 services
 
 <a id="crypto"></a>
 ## Crypto (24)
@@ -1856,4 +1857,33 @@ Xynaptic Route Watch History — availability history of a registered target: up
 
 ```
 GET https://api.xynaptic.io/v1/route-watch-history
+```
+
+<a id="newly-deployed"></a>
+## Newly deployed (3)
+
+Live and paid, but not yet placed in a domain on the docs page.
+
+### industrial-trade-price — $0.03
+
+Xynaptic Industrial Trade Price — monthly unit value of EU imports by product and country of origin, from Eurostat Comext (customs value / net mass, EUR per tonne). Eleven months of history, with the monthly tonnage published alongside every price so a thin month cannot pass for a market. GET (?product=7208&origin=CN). Public source, redistributable under attribution. Not a market assessment: a customs code mixes grades, and Chinese steel volumes are reduced by anti-dumping duties.
+
+```
+GET https://api.xynaptic.io/v1/industrial-trade-price
+```
+
+### industrial-material-series — $0.5
+
+Xynaptic Material Series — twelve months of monthly price history for one material series, by origin: the published value, its USD conversion with the ECB rate and rate date, the 12-month median, min and max. GET ?series_id=steel.HRC.in. Sources: Eurostat Comext customs unit values (EU imports) and live futures where available. Coverage says what is and is not published.
+
+```
+GET https://api.xynaptic.io/v1/industrial-material-series
+```
+
+### industrial-material-compare — $1
+
+Xynaptic Material Compare — one material, every origin we cover, compared over twelve months: latest price per origin, 12-month median, gap to the cheapest, and the ranking a buyer needs to choose a supplier. GET ?series_prefix=steel.HRC. Same sources as Material Series; coverage block lists the origins not covered and why.
+
+```
+GET https://api.xynaptic.io/v1/industrial-material-compare
 ```
