@@ -192,11 +192,34 @@ def section_llms_txt(catalogue, taxo):
     return "\n".join(lignes).rstrip() + "\n"
 
 
+def fourchette_prix(catalogue):
+    """(prix le moins cher, prix le plus cher) des services PAYANTS du catalogue.
+
+    La fourchette etait ecrite en dur ("$0.001-$0.50") alors que le catalogue
+    facture jusqu'a $12 (wallet-watch) : un agent qui dimensionne son budget
+    sur l'entete sous-estimait le plafond x24. Source de verite = le catalogue.
+    Les services gratuits (ticket-status a $0) ne fixent pas le plancher.
+    """
+    vals = [float(s["price_usd"]) for s in catalogue.get("services", [])
+            if isinstance(s.get("price_usd"), (int, float)) and s["price_usd"] > 0]
+    if not vals:
+        return None
+    return min(vals), max(vals)
+
+
+def mention_prix(catalogue):
+    """Phrase de l'entete llms-full.txt, derivee du catalogue servi."""
+    fourchette = fourchette_prix(catalogue)
+    if not fourchette:
+        return "USDC via x402 (HTTP 402)."
+    return "Prices $%g-$%g, USDC via x402 (HTTP 402)." % fourchette
+
+
 def corps_llms_full(catalogue, taxo):
     total = catalogue["services_count"]
     cat = {s["service"]: s for s in catalogue["services"]}
     lignes = [f"> Complete reference for AI agents. {total} live services. "
-              "Prices $0.001-$0.50, USDC via x402 (HTTP 402). No API key. "
+              + mention_prix(catalogue) + " No API key. "
               "Payments settle on-chain. Verify at https://api.xynaptic.io/trust",
               "",
               "Generated from the live catalogue by scripts/xynaptic/gen-catalog-docs.py — "

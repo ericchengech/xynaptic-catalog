@@ -42,6 +42,11 @@ jobs:
       - name: Version et prix annonces par le pont MCP
         run: python3 scripts/test-mcp-fallback.py
 
+      # Hors ligne : l'entete de llms-full.txt doit annoncer la vraie fourchette
+      # de prix du catalogue (plus de "$0.001-$0.50" en dur).
+      - name: Fourchette de prix annoncee par llms-full.txt
+        run: python3 scripts/test-prix-fourchette.py
+
       # Ce controle interroge le catalogue en production et la page /docs :
       # il peut echouer sur un hoquet reseau, sans que le depot soit en cause.
       - name: Depot aligne sur le catalogue live
