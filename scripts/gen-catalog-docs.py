@@ -119,6 +119,37 @@ def taxonomie(page_docs, page_trust="", cat=None):
     return out
 
 
+def taxonomie_depot(cat=None):
+    """Repli quand /docs est une SPA (landing v18, 26/12) : la taxonomie vient des
+    pages de reference du depot (docs/services/README.md + fichiers par domaine).
+    L'ordre des domaines et l'appartenance des services restent ceux publies ;
+    seuls les prix et descriptions sont relus dans le catalogue servi."""
+    cat = cat or {}
+    chemin = os.path.join(DEPOT, "docs", "services", "README.md")
+    if not os.path.exists(chemin):
+        return []
+    txt = open(chemin, encoding="utf8").read()
+    lignes = re.findall(r'^\| ([^|]+) \| \d+ \| \[`([^`]+)`\]', txt, re.M)
+    out = []
+    for titre, fichier in lignes:
+        fp = os.path.join(DEPOT, "docs", "services", fichier)
+        if not os.path.exists(fp):
+            continue
+        doc = open(fp, encoding="utf8").read()
+        noms = re.findall(r'^## `?([a-z0-9-]+)`? \u2014 \$', doc, re.M)
+        noms += re.findall(r'^\| `([a-z0-9-]+)` \| \$', doc, re.M)
+        eps, vus = [], set()
+        for n in noms:
+            if n in vus:
+                continue
+            vus.add(n)
+            s_ = cat.get(n) or {}
+            p_ = s_.get("price_usd", 0)
+            eps.append((n, ("%g" % float(p_)) if p_ else "0"))
+        out.append((titre.strip(), eps))
+    return out
+
+
 def nom_propre(titre):
     n = re.sub(r"^[^\w]+", "", titre)                     # retire l'emoji
     n = re.sub(r"\s+—\s+[0-9]+ services?$", "", n)       # retire le compte du titre
@@ -294,8 +325,10 @@ def compter(chemin, motif, valeur, rapports):
 
 def main():
     catalogue = json.loads(lire(CATALOGUE, OFF_CAT))
-    taxo = taxonomie(lire(DOCS, OFF_DOC), lire(TRUST, OFF_TRUST), cat=
-                     {s["service"]: s for s in catalogue["services"]})
+    cat_par_nom = {s["service"]: s for s in catalogue["services"]}
+    taxo = taxonomie(lire(DOCS, OFF_DOC), lire(TRUST, OFF_TRUST), cat=cat_par_nom)
+    if not taxo:
+        taxo = taxonomie_depot(cat_par_nom)
     if not taxo:
         print("ERREUR : aucun domaine lu sur /docs — rien n'est ecrit.", file=sys.stderr)
         return 2

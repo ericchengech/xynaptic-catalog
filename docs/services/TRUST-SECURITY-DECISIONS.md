@@ -7,7 +7,7 @@
 3. **domain-ownership-proof subscription** : $2/mois = 1 domaine illimité (challenges à volonté). Domains additionnels = +$2/mois chacun. Pas d'illimité multi-domaine au même prix.
 4. **security-sim ownership binding** : le champ `ownership_proof` (certificate ID de domain-ownership-proof) accepté. Mécanisme : on vérifie le certificate ID auprès de l'oracle à chaque scan — si le domaine ne matche pas la target, refus. Bonne invention Ken, adoptée.
 5. **security-sim cadence** : $5/mois = 1 fuzz-brief par semaine sur 1 target enregistrée. Target additionnelle = +$5/mois. Re-scan à la demande inclus dans la fenêtre hebdo.
-6. **wallet-poisoning-watch** : $5/mois = 1 wallet sur 1 réseau (champ network). Multi-réseau = multi-abonnement (simplicité de pricing + séparation des alertes). Alertes : webhook client (l'appelant enregistre une URL de callback) + polling du status endpoint en fallback. Le POST /v1/...register accepte { wallet, network, webhook_url }.
+6. **wallet-poisoning-watch** : $5/mois = 1 wallet sur 1 réseau (champ network). Multi-réseau = multi-abonnement (simplicité de pricing + séparation des alertes). Alertes : webhook client (l'appelant enregistre une URL de callback) + polling du status endpoint en fallback. Le POST /v1/...register accepte { wallet, network, webhook_url }. **Mis à jour 26/12/2026 : décision remplacée par le pass prépayé 12/30/120 USDC pour 30/90/365 jours, un wallet + un réseau ; voir `wallet-poisoning-watch.md`.**
 7. **Endpoint naming** : convention /v1/<service> confirmée partout.
 
 ## Ordre de build confirmé

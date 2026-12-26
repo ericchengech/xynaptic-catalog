@@ -68,13 +68,15 @@ the `skill-*`). The relay enforces the scope: any other endpoint returns
 `403 endpoint_not_in_plan` and falls back to pay-per-call — never blocked. `ai-brief-me`
 is a store bundle, it has no per-service plan.
 
-**Audit & Security pack ($19/mo)** — the 9 audit endpoints only:
+**Audit & Security pack ($19/mo)** — the 8 audit endpoints only:
 `mcp-audit` · `repo-security-audit` · `repo-security-audit-large` (same route, $2/call tier beyond 20 files) ·
-`domain-ownership-proof` · `security-sim` · `wallet-watch` · `route-watch` ·
-`route-watch-register` · `route-watch-history`. Equity/SEC `security-*` services stay pay-per-call.
+`domain-ownership-proof` · `security-sim` · `route-watch` · `route-watch-register` ·
+`route-watch-history`. Equity/SEC `security-*` services stay pay-per-call.
 
-**Standalone**: `wallet-watch` (address-poisoning watch, one payout wallet, hourly checks,
-webhook alerts) is **$12/mo** — `POST /v1/wallet-watch/register`.
+**Standalone**: `wallet-watch` (address-poisoning watch, one wallet + one network, webhook alerts)
+is sold as a **prepaid pass**, not a subscription: `POST /v1/wallet-watch/pass { months: 1|3|12 }`
+→ 12 / 30 / 120 USDC for 30 / 90 / 365 days, then `POST /v1/wallet-watch/register` with
+`X-WWPASS: pass_id|pass_secret`. `POST /v1/wallet-watch/status` is free while the pass is active.
 
 ## Full service reference (new)
 

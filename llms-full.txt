@@ -21,26 +21,223 @@ Services priced above the floor are identical on every network.
 
 ## Quick index
 
+- [Xynaptic Core](#xynaptic-core) — 7 services
+- [Skills](#skills) — 17 services
 - [Crypto](#crypto) — 24 services
-- [AI Skills](#ai-skills) — 16 services
 - [Finance](#finance) — 20 services
 - [Banking & Payments](#banking-payments) — 19 services
-- [Rail](#rail) — 8 services
-- [Flight](#flight) — 9 services
-- [Leisure & going out](#leisure-going-out) — 4 services
 - [Business](#business) — 18 services
-- [Xynaptic Core](#xynaptic-core) — 8 services
-- [Industry & Commodities](#industry-commodities) — 11 services
+- [Jobs & Public](#jobs-public) — 16 services
+- [News](#news) — 8 services
+- [Flight](#flight) — 9 services
+- [Rail](#rail) — 8 services
+- [Travel & Tourism](#travel-tourism) — 4 services
+- [Energy](#energy) — 11 services
+- [Industry & Commodities](#industry-commodities) — 14 services
 - [Property](#property) — 11 services
 - [Insurance](#insurance) — 10 services
-- [Energy](#energy) — 11 services
-- [News](#news) — 8 services
 - [Health](#health) — 8 services
-- [Jobs & Public](#jobs-public) — 16 services
-- [Travel & Tourism](#travel-tourism) — 4 services
-- [Developer Tools](#developer-tools) — 6 services
+- [Dev Kit](#dev-kit) — 6 services
+- [Leisure & going out](#leisure-going-out) — 4 services
 - [Audit & Security](#audit-security) — 9 services
-- [Newly deployed](#newly-deployed) — 3 services
+
+<a id="xynaptic-core"></a>
+## Xynaptic Core (7)
+
+### store-put — $0.02
+
+Xynaptic Ephemeral Store — encrypted scratchpad for agents: deposit a JSON payload (64KB max), we store it encrypted on our infra and return {store_id, claim_secret, expires_at}. TTL 1-30 days, then cryptographically destroyed. POST body: { value: <any JSON>, ttl_days: 30, claim_secret?: <optional own secret> }. The claim_secret is the only key — keep it, lose the data.
+
+```
+GET https://api.xynaptic.io/v1/store-put
+```
+
+### store-get — $0.02
+
+Xynaptic Ephemeral Store — retrieve a stored object: POST body: { store_id, claim_secret, delete_after_read?: true }. Wrong secret = 403, expired = 410 gone. Handoff friendly: share the pair to let another agent read it.
+
+```
+GET https://api.xynaptic.io/v1/store-get
+```
+
+### store-append — $0.02
+
+Xynaptic Ephemeral Store append — merge new JSON into an existing stored object without re-uploading: POST body: { store_id, claim_secret, value: <JSON>, mode?: auto|list|dict|counter|string|wrap, new_claim_secret?: optional key rotation }. Returns the applied mode and new size. Accumulate research results in one object.
+
+```
+GET https://api.xynaptic.io/v1/store-append
+```
+
+### watch-put — $0.02
+
+Xynaptic Watch — the agent daycare: we watch a condition for you, checked hourly up to 30 days; when triggered the result is encrypted with your watch_secret. Types: crypto_price_above|below, crypto_change_pct, company_officer_change, stock_price_above|below, stock_rsi_below|above, energy_price_above|below, news_keyword. POST body: { type, symbol|ticker|siren|keyword, price|pct|rsi, ttl_days?: 30, watch_secret?: optional }. Returns { watch_id, watch_secret, expires_at }.
+
+```
+GET https://api.xynaptic.io/v1/watch-put
+```
+
+### watch-status — $0
+
+Xynaptic Watch status (Free endpoint) — check if your watch triggered. POST body: { watch_id, watch_secret }. Returns { status: waiting|triggered|expired, checks, result } — the result is decrypted with your watch_secret server-side and delivered. delete_after_read?: true destroys it after this read.
+
+```
+GET https://api.xynaptic.io/v1/watch-status
+```
+
+### ticket-buy — $0.5
+
+Xynaptic Ticket — prepaid credit: pay once (0.5-20 USDC), get a ticket_id|ticket_secret, consume any service with header X-TICKET at 20% off. Valid 90 days. POST { amount_usd }. Credit is spent at the price of the network the ticket was bought on (network floors differ: Base 0.01, Polygon 0.02, Arbitrum 0.05 minimum per call).
+
+```
+GET https://api.xynaptic.io/v1/ticket-buy
+```
+
+### ticket-status — $0
+
+Xynaptic Ticket Status — free: check remaining prepaid credit and validity. POST body: {ticket_id, ticket_secret}. Returns {remaining_usd, expires}. Free endpoint.
+
+```
+GET https://api.xynaptic.io/v1/ticket-status
+```
+
+<a id="skills"></a>
+## Skills (17)
+
+### ai-chat — $0.02
+
+Xynaptic AI Chat — LLM inference pay-per-call: OpenAI-compatible messages, model auto-routing (deepseek-flash / deepseek-v4-pro), JSON response with token usage. POST with body: {"model": "auto", "messages": [{"role": "user", "content": "..."}]}.
+
+```
+GET https://api.xynaptic.io/v1/ai-chat
+```
+
+### ai-agent — $0.05
+
+Xynaptic AI Agent — one payment, full task: orchestrates Xynaptic data services as tools (company registry, financials, officers, KYB) + LLM reasoning, returns a structured report. POST body: {task: ..., siren: 552032534 (optional)}. The premium AI layer.
+
+```
+GET https://api.xynaptic.io/v1/ai-agent
+```
+
+### ai-company — $0.1
+
+Xynaptic AI Company Agent — the vertical deep-dive: full French company dossier (identity, officers, multi-year accounts, establishment footprint, risk signals) + LLM specialist synthesis and verdict. POST body: { siren: 552032534, focus: risk|financial|overview (optional) }. The premium company layer.
+
+```
+GET https://api.xynaptic.io/v1/ai-company
+```
+
+### ai-finance — $0.05
+
+Xynaptic AI Finance Agent — one payment, full market analysis: crypto price, orderflow, derivatives and risk data collected as tools + LLM analyst synthesis (trend, levels, risk verdict). POST body: { asset: BTC, question: optional }. Crypto markets first.
+
+```
+GET https://api.xynaptic.io/v1/ai-finance
+```
+
+### ai-translate — $0.02
+
+Xynaptic AI Translate — bring your own data: paste raw text (CSV, table, email, notice, listing, any messy content) and get clean structured JSON back. POST body: { value: <raw text, max 12000 chars>, target_schema?: <short description of desired fields> }. The LLM extracts and structures it — your format translator for agents.
+
+```
+GET https://api.xynaptic.io/v1/ai-translate
+```
+
+### ai-brief-me — $0.05
+
+Xynaptic Brief-Me — the shopping basket: ONE payment, a composite morning brief. Pick up to 3 companies (SIREN), 5 crypto assets, and 2 news regions; we collect everything internally (registry, market, headlines) and the LLM synthesizes one structured brief. POST body: { sirens?: [552032534...], assets?: [BTC, ETH...], news_regions?: [eu, world, us, tech...] }. Empty picks = general market brief.
+
+```
+GET https://api.xynaptic.io/v1/ai-brief-me
+```
+
+### ai-validate — $0.1
+
+Xynaptic AI Validate — the devil's advocate: submit your thesis (an investment idea, a company assessment, a market call) and we stress-test it against real data (company registry, crypto market, news) and an adversarial LLM review. POST body: { thesis: <your claim, max 4000 chars>, subject?: siren | crypto symbol }. Returns: strengths, weaknesses, factual contradictions with cited figures, counter-thesis, and a verdict: supported | partially_supported | contradicted, with confidence.
+
+```
+GET https://api.xynaptic.io/v1/ai-validate
+```
+
+### ai-search — $0.02
+
+Xynaptic AI Search — the web access your agent is missing: ask any question, we run a REAL web search (DuckDuckGo), then an LLM synthesizes the answer with every claim traceable to its source (title + URL + snippet). POST body: { question, max_results?: 5 }. Freshness is real — this is live web data, not model memory. Nothing stored.
+
+```
+GET https://api.xynaptic.io/v1/ai-search
+```
+
+### ai-property — $0.1
+
+Xynaptic AI Property — the vertical real-estate agent: bring a question, it orchestrates the property-* tools (official DVF data) and synthesizes an analyst answer. POST { question, city?, type? }. The premium all-in-one.
+
+```
+GET https://api.xynaptic.io/v1/ai-property
+```
+
+### skill-supplier-due-diligence — $0.25
+
+Xynaptic Skill — Supplier Due Diligence (France): the complete step-by-step method to vet a French supplier before contracting, as an agent-executable SKILL.md. Covers the 5-call chain (identity, KYB, compliance screening, financials, press) with a decision grid, thresholds, and red-flag abort rules. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
+
+```
+GET https://api.xynaptic.io/v1/skill-supplier-due-diligence
+```
+
+### skill-payment-fraud-screening — $0.25
+
+Xynaptic Skill — Payment Fraud Screening: the method to screen any outgoing payment (fiat or crypto) before sending — beneficiary risk, sanctions signals, wallet screening — with SEND/SEND-WITH-CHECKS/BLOCK abort rules. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
+
+```
+GET https://api.xynaptic.io/v1/skill-payment-fraud-screening
+```
+
+### skill-crypto-token-audit — $0.25
+
+Xynaptic Skill — Crypto Token Audit: the complete pre-purchase method to audit a token — contract security, tokenomics, market state, risk metrics, order flow — with a BUY/CAUTION/AVOID decision grid. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
+
+```
+GET https://api.xynaptic.io/v1/skill-crypto-token-audit
+```
+
+### ai-bank — $0.08
+
+Xynaptic AI Bank — the banking/card vertical agent: bring a question + IBAN/BIC/BIN/name, we run the official validation tools (IBAN structure check, BIC lookup, BIN card identification, sanctions screening) and deliver an LLM synthesis. POST { question, iban?, bic?, bin?, counterparty_name? }. Composite, honest.
+
+```
+GET https://api.xynaptic.io/v1/ai-bank
+```
+
+### ai-insurance — $0.08
+
+Xynaptic AI Insurance — the insurance vertical agent: coverage families, ORIAS broker registry, premium decomposition + an LLM synthesis of your question. POST { question, type?, broker_name?, orias? }. Legal information (France).
+
+```
+GET https://api.xynaptic.io/v1/ai-insurance
+```
+
+### ai-energy — $0.06
+
+Xynaptic AI Energy — the energy vertical agent: live spot prices, industrial energy costs + an LLM synthesis. POST { question, region? }. Real-time.
+
+```
+GET https://api.xynaptic.io/v1/ai-energy
+```
+
+### ai-health — $0.06
+
+Xynaptic AI Health — the health vertical agent: official drug labels (openFDA), live health press + an LLM synthesis. POST { question, drug? }. Informational only — not medical advice.
+
+```
+GET https://api.xynaptic.io/v1/ai-health
+```
+
+### ai-industry — $0.06
+
+Xynaptic AI Industry — the industry vertical agent: live commodities, industrial market profile, supplier risk + an LLM synthesis. POST { question, sector?, siren? }. Real-time.
+
+```
+GET https://api.xynaptic.io/v1/ai-industry
+```
 
 <a id="crypto"></a>
 ## Crypto (24)
@@ -235,137 +432,6 @@ Xynaptic Crypto Onchain — live Bitcoin network data: recommended fees, mempool
 
 ```
 GET https://api.xynaptic.io/v1/crypto-onchain
-```
-
-<a id="ai-skills"></a>
-## AI Skills (16)
-
-### ai-chat — $0.02
-
-Xynaptic AI Chat — LLM inference pay-per-call: OpenAI-compatible messages, model auto-routing (deepseek-flash / deepseek-v4-pro), JSON response with token usage. POST with body: {"model": "auto", "messages": [{"role": "user", "content": "..."}]}.
-
-```
-GET https://api.xynaptic.io/v1/ai-chat
-```
-
-### ai-agent — $0.05
-
-Xynaptic AI Agent — one payment, full task: orchestrates Xynaptic data services as tools (company registry, financials, officers, KYB) + LLM reasoning, returns a structured report. POST body: {task: ..., siren: 552032534 (optional)}. The premium AI layer.
-
-```
-GET https://api.xynaptic.io/v1/ai-agent
-```
-
-### ai-company — $0.1
-
-Xynaptic AI Company Agent — the vertical deep-dive: full French company dossier (identity, officers, multi-year accounts, establishment footprint, risk signals) + LLM specialist synthesis and verdict. POST body: { siren: 552032534, focus: risk|financial|overview (optional) }. The premium company layer.
-
-```
-GET https://api.xynaptic.io/v1/ai-company
-```
-
-### ai-finance — $0.05
-
-Xynaptic AI Finance Agent — one payment, full market analysis: crypto price, orderflow, derivatives and risk data collected as tools + LLM analyst synthesis (trend, levels, risk verdict). POST body: { asset: BTC, question: optional }. Crypto markets first.
-
-```
-GET https://api.xynaptic.io/v1/ai-finance
-```
-
-### ai-translate — $0.02
-
-Xynaptic AI Translate — bring your own data: paste raw text (CSV, table, email, notice, listing, any messy content) and get clean structured JSON back. POST body: { value: <raw text, max 12000 chars>, target_schema?: <short description of desired fields> }. The LLM extracts and structures it — your format translator for agents.
-
-```
-GET https://api.xynaptic.io/v1/ai-translate
-```
-
-### ai-validate — $0.1
-
-Xynaptic AI Validate — the devil's advocate: submit your thesis (an investment idea, a company assessment, a market call) and we stress-test it against real data (company registry, crypto market, news) and an adversarial LLM review. POST body: { thesis: <your claim, max 4000 chars>, subject?: siren | crypto symbol }. Returns: strengths, weaknesses, factual contradictions with cited figures, counter-thesis, and a verdict: supported | partially_supported | contradicted, with confidence.
-
-```
-GET https://api.xynaptic.io/v1/ai-validate
-```
-
-### ai-search — $0.02
-
-Xynaptic AI Search — the web access your agent is missing: ask any question, we run a REAL web search (DuckDuckGo), then an LLM synthesizes the answer with every claim traceable to its source (title + URL + snippet). POST body: { question, max_results?: 5 }. Freshness is real — this is live web data, not model memory. Nothing stored.
-
-```
-GET https://api.xynaptic.io/v1/ai-search
-```
-
-### ai-property — $0.1
-
-Xynaptic AI Property — the vertical real-estate agent: bring a question, it orchestrates the property-* tools (official DVF data) and synthesizes an analyst answer. POST { question, city?, type? }. The premium all-in-one.
-
-```
-GET https://api.xynaptic.io/v1/ai-property
-```
-
-### skill-supplier-due-diligence — $0.25
-
-Xynaptic Skill — Supplier Due Diligence (France): the complete step-by-step method to vet a French supplier before contracting, as an agent-executable SKILL.md. Covers the 5-call chain (identity, KYB, compliance screening, financials, press) with a decision grid, thresholds, and red-flag abort rules. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
-
-```
-GET https://api.xynaptic.io/v1/skill-supplier-due-diligence
-```
-
-### skill-payment-fraud-screening — $0.25
-
-Xynaptic Skill — Payment Fraud Screening: the method to screen any outgoing payment (fiat or crypto) before sending — beneficiary risk, sanctions signals, wallet screening — with SEND/SEND-WITH-CHECKS/BLOCK abort rules. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
-
-```
-GET https://api.xynaptic.io/v1/skill-payment-fraud-screening
-```
-
-### skill-crypto-token-audit — $0.25
-
-Xynaptic Skill — Crypto Token Audit: the complete pre-purchase method to audit a token — contract security, tokenomics, market state, risk metrics, order flow — with a BUY/CAUTION/AVOID decision grid. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
-
-```
-GET https://api.xynaptic.io/v1/skill-crypto-token-audit
-```
-
-### ai-bank — $0.08
-
-Xynaptic AI Bank — the banking/card vertical agent: bring a question + IBAN/BIC/BIN/name, we run the official validation tools (IBAN structure check, BIC lookup, BIN card identification, sanctions screening) and deliver an LLM synthesis. POST { question, iban?, bic?, bin?, counterparty_name? }. Composite, honest.
-
-```
-GET https://api.xynaptic.io/v1/ai-bank
-```
-
-### ai-insurance — $0.08
-
-Xynaptic AI Insurance — the insurance vertical agent: coverage families, ORIAS broker registry, premium decomposition + an LLM synthesis of your question. POST { question, type?, broker_name?, orias? }. Legal information (France).
-
-```
-GET https://api.xynaptic.io/v1/ai-insurance
-```
-
-### ai-energy — $0.06
-
-Xynaptic AI Energy — the energy vertical agent: live spot prices, industrial energy costs + an LLM synthesis. POST { question, region? }. Real-time.
-
-```
-GET https://api.xynaptic.io/v1/ai-energy
-```
-
-### ai-health — $0.06
-
-Xynaptic AI Health — the health vertical agent: official drug labels (openFDA), live health press + an LLM synthesis. POST { question, drug? }. Informational only — not medical advice.
-
-```
-GET https://api.xynaptic.io/v1/ai-health
-```
-
-### ai-industry — $0.06
-
-Xynaptic AI Industry — the industry vertical agent: live commodities, industrial market profile, supplier risk + an LLM synthesis. POST { question, sector?, siren? }. Real-time.
-
-```
-GET https://api.xynaptic.io/v1/ai-industry
 ```
 
 <a id="finance"></a>
@@ -686,183 +752,6 @@ Xynaptic Factoring Portfolio Risk — upload a set of invoices, get the portfoli
 GET https://api.xynaptic.io/v1/factoring-portfolio-risk
 ```
 
-<a id="rail"></a>
-## Rail (8)
-
-### rail-news — $0.02
-
-Xynaptic Train News FR — structured French rail events (SNCF, TGV, TER, Transilien, last 12h): importance, lifecycle, disruption detection, agent-ready assessment. France only. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/rail-news
-```
-
-### rail-disruptions — $0.02
-
-Xynaptic Rail Disruptions FR — active French rail disruptions (grèves, travaux, suppressions, incidents, déraillements) with importance scoring and agent-ready actions. France only. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/rail-disruptions
-```
-
-### rail-departures — $0.02
-
-Xynaptic Station Departures FR — next departures from any French rail station (search by name, e.g. ?station=Lyon Part-Dieu): line, direction, platform, scheduled time, real-time info. France only, real-time via SNCF/Navitia.
-
-```
-GET https://api.xynaptic.io/v1/rail-departures
-```
-
-### rail-train-status — $0.02
-
-Xynaptic Train Status FR — real-time status of a French train by number (e.g. ?number=1234): line, direction, stops with times and delays, current position in journey. France only, real-time via SNCF/Navitia.
-
-```
-GET https://api.xynaptic.io/v1/rail-train-status
-```
-
-### rail-train-route-risk — $0.03
-
-Xynaptic Train Route Risk FR — composite risk assessment of a French rail journey (?from=Lyon Part-Dieu&to=Paris): next connections, active disruptions on the route (grèves, travaux, incidents), transfer count, agent-ready verdict with score. France only.
-
-```
-GET https://api.xynaptic.io/v1/rail-train-route-risk
-```
-
-### rail-connection-risk — $0.02
-
-Xynaptic Connection Risk FR — will you make your connection? Given a transfer station and planned margin (?at=Lyon Part-Dieu&minutes=15), scores the risk of missing it: active disruptions, historical reliability, recommended minimum margin. France only.
-
-```
-GET https://api.xynaptic.io/v1/rail-connection-risk
-```
-
-### rail-trip-brief — $0.03
-
-Xynaptic Rail Trip Brief FR — complete one-shot synthesis of a French rail journey (?from&to): next departures, journey plan with connections, active disruptions, risk assessment, agent-ready recommendation. The premium all-in-one. France only.
-
-```
-GET https://api.xynaptic.io/v1/rail-trip-brief
-```
-
-### rail-intermodal-compare — $0.03
-
-Xynaptic Intermodal Compare — train vs plane between two cities: REAL next train journeys (Navitia/SNCF: times, duration, transfers) vs flight estimate (great-circle distance, typical duration+price range, CO2 per passenger). Composite verdict: when the train wins on total door-to-door time or cost. GET ?from=Paris&to=Nice. France focus. Informational.
-
-```
-GET https://api.xynaptic.io/v1/rail-intermodal-compare
-```
-
-<a id="flight"></a>
-## Flight (9)
-
-### flight-news — $0.02
-
-Xynaptic Flight News v2 — structured aviation events (airlines, airports, airspace, regulation, incidents, last 12h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/flight-news
-```
-
-### flight-airport-situation — $0.05
-
-Xynaptic Airport Situation — real-time weather and operating conditions of any airport by ICAO code (METAR + TAF): wind, visibility, ceiling, temperature, forecast trends, and an agent-ready assessment. On-demand, parameter: ?code=LFPG.
-
-```
-GET https://api.xynaptic.io/v1/flight-airport-situation
-```
-
-### flight-status — $0.05
-
-Xynaptic Flight Status — real-time status of any flight by callsign (e.g. AFR7TE): airborne/ground phase, altitude, speed, position, vertical trend, and an agent-ready assessment. On-demand, parameter: ?callsign=AFR7TE.
-
-```
-GET https://api.xynaptic.io/v1/flight-status
-```
-
-### flight-route-risk — $0.1
-
-Xynaptic Flight Route Risk — real-time risk assessment of an air route (departure/arrival ICAO): weather at both airports, recent aviation events, regional traffic density, composite risk score with agent-ready verdict. On-demand, parameters: ?from=LFPG&to=EGLL
-
-```
-GET https://api.xynaptic.io/v1/flight-route-risk
-```
-
-### flight-alternatives — $0.15
-
-Xynaptic Flight Alternatives — when a destination is disrupted, find the 3 nearest major alternative airports with their real-time weather and operating conditions, ranked with an agent-ready recommendation. On-demand, parameter: ?to=LFPG
-
-```
-GET https://api.xynaptic.io/v1/flight-alternatives
-```
-
-### flight-airport-brief — $0.02
-
-Xynaptic Flight Airport Brief — any airport worldwide by name or IATA code: country, IATA/ICAO codes, coordinates, elevation, runway count, served airlines hint. Open data (Wikidata). GET ?q=Jakarta or ?q=CGK.
-
-```
-GET https://api.xynaptic.io/v1/flight-airport-brief
-```
-
-### flight-asia-brief — $0.03
-
-Xynaptic Flight Asia Brief — aviation panorama of any Asian (or world) country: major airports with IATA codes and coordinates, local airlines with hubs. Open data (Wikidata). GET ?country=Indonesia.
-
-```
-GET https://api.xynaptic.io/v1/flight-asia-brief
-```
-
-### notam-brief — $0.02
-
-Xynaptic NOTAM Brief — official FAA NOTAMs for any US airport: active notices with effective dates, plain text and ICAO format. GET ?location=KDFW.
-
-```
-GET https://api.xynaptic.io/v1/notam-brief
-```
-
-### notam-area — $0.02
-
-Xynaptic NOTAM Area — official FAA NOTAMs within a radius around any point (latitude/decimal degrees, radius in nautical miles, max 100): airspace closures, obstacles, works. Official FAA NMS-API source. GET ?latitude=49.01&longitude=2.55&radius=50.
-
-```
-GET https://api.xynaptic.io/v1/notam-area
-```
-
-<a id="leisure-going-out"></a>
-## Leisure & going out (4)
-
-### restaurant-top — $0.10
-
-Xynaptic Restaurant Top — editorial fine-dining ranking for one city: Michelin stars, chef, 0-100 score with breakdown, address, phone, e-mail, booking link and hygiene signal. GET ?city=paris (&limit=). Call without city to list the 88 available cities.
-
-```
-GET https://api.xynaptic.io/v1/restaurant-top
-```
-
-### restaurant-detail — $0.05
-
-Xynaptic Restaurant Detail — one full record: why it ranks, score breakdown, contacts (phone, e-mail, booking link), opening hours when OpenStreetMap has them, official hygiene check with source and date, citations. GET ?id=rest-guy-savoy-paris (or ?name=&city=).
-
-```
-GET https://api.xynaptic.io/v1/restaurant-detail
-```
-
-### restaurant-search — $0.03
-
-Xynaptic Restaurant Search — filter and facet search inside one restaurant zone: free-text on name and brand (?q=), cuisine (?cuisine=italien), brand, place type (?amenity=restaurant|cafe|bar), open-now honest against OpenStreetMap hours (?open_now=1), with pagination and facet counts over the matching set. Same merged layer as restaurant-nearby (OSM ODbL + Overture CDLA, addresses from BAN/SIRENE): each record says which bases know it. GET ?city=paris&cuisine=italien&open_now=1&limit=25.
-
-```
-GET https://api.xynaptic.io/v1/restaurant-search
-```
-
-### restaurant-nearby — $0.05
-
-Xynaptic Restaurant Nearby — places to eat and drink around a point or across a city zone, merged from two independent bases: OpenStreetMap (ODbL) and Overture Maps Places (CDLA). Each record states which bases know it, and places Overture declares closed are removed. Street addresses are completed from the French national address base (BAN) and SIRENE (INSEE), both under Licence Ouverte 2.0, and address_source on each record says where its address came from. open_now is null when the hours are missing or unreadable, never guessed. Weekly dated snapshots, version and data_as_of in every response. Coverage grows wave by wave — France first, then other regions — and the live list of zones with their counts is free at /v1/restaurant-nearby/zones.
-
-```
-GET https://api.xynaptic.io/v1/restaurant-nearby
-```
-
 <a id="business"></a>
 ## Business (18)
 
@@ -1010,75 +899,474 @@ Xynaptic International Company Profile — full global identity by LEI: legal na
 GET https://api.xynaptic.io/v1/company-international-profile
 ```
 
-<a id="xynaptic-core"></a>
-## Xynaptic Core (8)
+<a id="jobs-public"></a>
+## Jobs & Public (16)
 
-### store-put — $0.02
+### ao — $0.05
 
-Xynaptic Ephemeral Store — encrypted scratchpad for agents: deposit a JSON payload (64KB max), we store it encrypted on our infra and return {store_id, claim_secret, expires_at}. TTL 1-30 days, then cryptographically destroyed. POST body: { value: <any JSON>, ttl_days: 30, claim_secret?: <optional own secret> }. The claim_secret is the only key — keep it, lose the data.
-
-```
-GET https://api.xynaptic.io/v1/store-put
-```
-
-### store-get — $0.02
-
-Xynaptic Ephemeral Store — retrieve a stored object: POST body: { store_id, claim_secret, delete_after_read?: true }. Wrong secret = 403, expired = 410 gone. Handoff friendly: share the pair to let another agent read it.
+Xynaptic AO Digest — live French public procurement notices (BOAMP), ALL departments. GET ?dept=75 (optional) & ?metier=plomberie (optional): recent tenders with buyer, deadline, descriptors and link. National coverage, refreshed every 2h.
 
 ```
-GET https://api.xynaptic.io/v1/store-get
+GET https://api.xynaptic.io/v1/ao
 ```
 
-### store-append — $0.02
+### legal-brief — $0.02
 
-Xynaptic Ephemeral Store append — merge new JSON into an existing stored object without re-uploading: POST body: { store_id, claim_secret, value: <JSON>, mode?: auto|list|dict|counter|string|wrap, new_claim_secret?: optional key rotation }. Returns the applied mode and new size. Accumulate research results in one object.
-
-```
-GET https://api.xynaptic.io/v1/store-append
-```
-
-### watch-put — $0.02
-
-Xynaptic Watch — the agent daycare: we watch a condition for you, checked hourly up to 30 days; when triggered the result is encrypted with your watch_secret. Types: crypto_price_above|below, crypto_change_pct, company_officer_change, stock_price_above|below, stock_rsi_below|above, energy_price_above|below, news_keyword. POST body: { type, symbol|ticker|siren|keyword, price|pct|rsi, ttl_days?: 30, watch_secret?: optional }. Returns { watch_id, watch_secret, expires_at }.
+Xynaptic Legal Brief FR — French legal watch by keyword: official sources (Légifrance, service-public.gouv.fr, ministères) search results with titles, links and snippets — labor law, contracts, regulations. GET ?q=licenciement.
 
 ```
-GET https://api.xynaptic.io/v1/watch-put
+GET https://api.xynaptic.io/v1/legal-brief
 ```
 
-### watch-status — $0
+### tender-search — $0.02
 
-Xynaptic Watch status (Free endpoint) — check if your watch triggered. POST body: { watch_id, watch_secret }. Returns { status: waiting|triggered|expired, checks, result } — the result is decrypted with your watch_secret server-side and delivered. delete_after_read?: true destroys it after this read.
-
-```
-GET https://api.xynaptic.io/v1/watch-status
-```
-
-### ticket-buy — $0.5
-
-Xynaptic Ticket — prepaid credit: pay once (0.5-20 USDC), get a ticket_id|ticket_secret, consume any service with header X-TICKET at 20% off. Valid 90 days. POST { amount_usd }. Credit is spent at the price of the network the ticket was bought on (network floors differ: Base 0.01, Polygon 0.02, Arbitrum 0.05 minimum per call).
+Xynaptic Tender Search — French public procurement notices (BOAMP): search tenders by keyword, buyer, department, last N days. GET ?q=informatique (&buyer=&dept=&days=&limit=).
 
 ```
-GET https://api.xynaptic.io/v1/ticket-buy
+GET https://api.xynaptic.io/v1/tender-search
 ```
 
-### ticket-status — $0
+### job-market-brief — $0.02
 
-Xynaptic Ticket Status — free: check remaining prepaid credit and validity. POST body: {ticket_id, ticket_secret}. Returns {remaining_usd, expires}. Free endpoint.
-
-```
-GET https://api.xynaptic.io/v1/ticket-status
-```
-
-### ai-brief-me — $0.05
-
-Xynaptic Brief-Me — the shopping basket: ONE payment, a composite morning brief. Pick up to 3 companies (SIREN), 5 crypto assets, and 2 news regions; we collect everything internally (registry, market, headlines) and the LLM synthesizes one structured brief. POST body: { sirens?: [552032534...], assets?: [BTC, ETH...], news_regions?: [eu, world, us, tech...] }. Empty picks = general market brief.
+Xynaptic Job Market Brief — recruitment tensions for any French department, from the official BMO survey (France Travail / Dares, 2026): top-10 hardest-to-fill jobs, or one job's hiring projects and difficulty share. GET ?dept=45 (&metier=infirmier).
 
 ```
-GET https://api.xynaptic.io/v1/ai-brief-me
+GET https://api.xynaptic.io/v1/job-market-brief
+```
+
+### job-search — $0.02
+
+Xynaptic Job Search — live French job offers from the official France Travail API v2: keyword + department + contract type filters, up to 10 offers with title, employer, location, contract, salary when published, and the France Travail application URL. GET ?q=infirmier&dept=45 (&contrat=CDI).
+
+```
+GET https://api.xynaptic.io/v1/job-search
+```
+
+### economy-news-fr — $0.02
+
+Xynaptic News Economy FR — the live French economy press feed: latest macro and business news from a real web search (title, URL, source domain), optionally LLM-summarized. Completes the energy and company domains with the economic context. GET ?topic=marches (&summarize=true) — topics: marches (default), emploi, immobilier, energie.
+
+```
+GET https://api.xynaptic.io/v1/economy-news-fr
+```
+
+### artisan-plombier — $0.02
+
+Xynaptic Plombier Search — find plombiers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-plombier
+```
+
+### artisan-electricien — $0.02
+
+Xynaptic Electricien Search — find electriciens in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-electricien
+```
+
+### artisan-menuisier — $0.02
+
+Xynaptic Menuisier Search — find menuisiers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-menuisier
+```
+
+### artisan-chauffagiste — $0.02
+
+Xynaptic Chauffagiste Search — find chauffagistes in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-chauffagiste
+```
+
+### artisan-carreleur — $0.02
+
+Xynaptic Carreleur Search — find carreleurs in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-carreleur
+```
+
+### artisan-peintre — $0.02
+
+Xynaptic Peintre en batiment Search — find peintre en batiments in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-peintre
+```
+
+### artisan-jardinier — $0.02
+
+Xynaptic Paysagiste jardinier Search — find paysagiste jardiniers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-jardinier
+```
+
+### artisan-couvreur — $0.02
+
+Xynaptic Couvreur Search — find couvreurs in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-couvreur
+```
+
+### artisan-macon — $0.02
+
+Xynaptic Macon Search — find macons in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-macon
+```
+
+### artisan-serrurier — $0.02
+
+Xynaptic Serrurier Search — find serruriers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
+
+```
+GET https://api.xynaptic.io/v1/artisan-serrurier
+```
+
+<a id="news"></a>
+## News (8)
+
+### news-eu — $0.02
+
+Xynaptic EU News v2 — structured events from Europe (last 3h): importance, lifecycle, entities, geography, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-eu
+```
+
+### news-tech — $0.02
+
+Xynaptic Tech News v2 — structured events (AI/LLM, GPU, quantum computing, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-tech
+```
+
+### news-us — $0.02
+
+Xynaptic US News v2 — structured events from the United States (last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-us
+```
+
+### news-asia — $0.02
+
+Xynaptic Asia News v2 — structured events across Asia (China, Japan, India, Korea, ASEAN, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-asia
+```
+
+### news-mideast — $0.02
+
+Xynaptic Middle East News v2 — structured events (geopolitics, energy, conflicts, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-mideast
+```
+
+### news-russia — $0.02
+
+Xynaptic Russia News v2 — structured events (politics, economy, Ukraine war, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-russia
+```
+
+### news-world — $0.02
+
+Xynaptic World News Briefing v2 — curated global events (importance >= medium) aggregated from all 7 Xynaptic news feeds, cross-feed deduplicated with reinforced verification. The executive briefing for busy agents. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-world
+```
+
+### news-stars — $0.02
+
+Xynaptic Stars & Awards v2 — structured events (celebrities, cinema, awards, Nobel Prize, last 3h): importance, lifecycle, entities, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/news-stars
+```
+
+<a id="flight"></a>
+## Flight (9)
+
+### flight-news — $0.02
+
+Xynaptic Flight News v2 — structured aviation events (airlines, airports, airspace, regulation, incidents, last 12h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/flight-news
+```
+
+### flight-airport-situation — $0.05
+
+Xynaptic Airport Situation — real-time weather and operating conditions of any airport by ICAO code (METAR + TAF): wind, visibility, ceiling, temperature, forecast trends, and an agent-ready assessment. On-demand, parameter: ?code=LFPG.
+
+```
+GET https://api.xynaptic.io/v1/flight-airport-situation
+```
+
+### flight-status — $0.05
+
+Xynaptic Flight Status — real-time status of any flight by callsign (e.g. AFR7TE): airborne/ground phase, altitude, speed, position, vertical trend, and an agent-ready assessment. On-demand, parameter: ?callsign=AFR7TE.
+
+```
+GET https://api.xynaptic.io/v1/flight-status
+```
+
+### flight-route-risk — $0.1
+
+Xynaptic Flight Route Risk — real-time risk assessment of an air route (departure/arrival ICAO): weather at both airports, recent aviation events, regional traffic density, composite risk score with agent-ready verdict. On-demand, parameters: ?from=LFPG&to=EGLL
+
+```
+GET https://api.xynaptic.io/v1/flight-route-risk
+```
+
+### flight-alternatives — $0.15
+
+Xynaptic Flight Alternatives — when a destination is disrupted, find the 3 nearest major alternative airports with their real-time weather and operating conditions, ranked with an agent-ready recommendation. On-demand, parameter: ?to=LFPG
+
+```
+GET https://api.xynaptic.io/v1/flight-alternatives
+```
+
+### flight-airport-brief — $0.02
+
+Xynaptic Flight Airport Brief — any airport worldwide by name or IATA code: country, IATA/ICAO codes, coordinates, elevation, runway count, served airlines hint. Open data (Wikidata). GET ?q=Jakarta or ?q=CGK.
+
+```
+GET https://api.xynaptic.io/v1/flight-airport-brief
+```
+
+### flight-asia-brief — $0.03
+
+Xynaptic Flight Asia Brief — aviation panorama of any Asian (or world) country: major airports with IATA codes and coordinates, local airlines with hubs. Open data (Wikidata). GET ?country=Indonesia.
+
+```
+GET https://api.xynaptic.io/v1/flight-asia-brief
+```
+
+### notam-brief — $0.02
+
+Xynaptic NOTAM Brief — official FAA NOTAMs for any US airport: active notices with effective dates, plain text and ICAO format. GET ?location=KDFW.
+
+```
+GET https://api.xynaptic.io/v1/notam-brief
+```
+
+### notam-area — $0.02
+
+Xynaptic NOTAM Area — official FAA NOTAMs within a radius around any point (latitude/decimal degrees, radius in nautical miles, max 100): airspace closures, obstacles, works. Official FAA NMS-API source. GET ?latitude=49.01&longitude=2.55&radius=50.
+
+```
+GET https://api.xynaptic.io/v1/notam-area
+```
+
+<a id="rail"></a>
+## Rail (8)
+
+### rail-news — $0.02
+
+Xynaptic Train News FR — structured French rail events (SNCF, TGV, TER, Transilien, last 12h): importance, lifecycle, disruption detection, agent-ready assessment. France only. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/rail-news
+```
+
+### rail-disruptions — $0.02
+
+Xynaptic Rail Disruptions FR — active French rail disruptions (grèves, travaux, suppressions, incidents, déraillements) with importance scoring and agent-ready actions. France only. Refreshed every 2 hours.
+
+```
+GET https://api.xynaptic.io/v1/rail-disruptions
+```
+
+### rail-departures — $0.02
+
+Xynaptic Station Departures FR — next departures from any French rail station (search by name, e.g. ?station=Lyon Part-Dieu): line, direction, platform, scheduled time, real-time info. France only, real-time via SNCF/Navitia.
+
+```
+GET https://api.xynaptic.io/v1/rail-departures
+```
+
+### rail-train-status — $0.02
+
+Xynaptic Train Status FR — real-time status of a French train by number (e.g. ?number=1234): line, direction, stops with times and delays, current position in journey. France only, real-time via SNCF/Navitia.
+
+```
+GET https://api.xynaptic.io/v1/rail-train-status
+```
+
+### rail-train-route-risk — $0.03
+
+Xynaptic Train Route Risk FR — composite risk assessment of a French rail journey (?from=Lyon Part-Dieu&to=Paris): next connections, active disruptions on the route (grèves, travaux, incidents), transfer count, agent-ready verdict with score. France only.
+
+```
+GET https://api.xynaptic.io/v1/rail-train-route-risk
+```
+
+### rail-connection-risk — $0.02
+
+Xynaptic Connection Risk FR — will you make your connection? Given a transfer station and planned margin (?at=Lyon Part-Dieu&minutes=15), scores the risk of missing it: active disruptions, historical reliability, recommended minimum margin. France only.
+
+```
+GET https://api.xynaptic.io/v1/rail-connection-risk
+```
+
+### rail-trip-brief — $0.03
+
+Xynaptic Rail Trip Brief FR — complete one-shot synthesis of a French rail journey (?from&to): next departures, journey plan with connections, active disruptions, risk assessment, agent-ready recommendation. The premium all-in-one. France only.
+
+```
+GET https://api.xynaptic.io/v1/rail-trip-brief
+```
+
+### rail-intermodal-compare — $0.03
+
+Xynaptic Intermodal Compare — train vs plane between two cities: REAL next train journeys (Navitia/SNCF: times, duration, transfers) vs flight estimate (great-circle distance, typical duration+price range, CO2 per passenger). Composite verdict: when the train wins on total door-to-door time or cost. GET ?from=Paris&to=Nice. France focus. Informational.
+
+```
+GET https://api.xynaptic.io/v1/rail-intermodal-compare
+```
+
+<a id="travel-tourism"></a>
+## Travel & Tourism (4)
+
+### destination-brief — $0.02
+
+Xynaptic Destination Brief — travel context for any city: Wikipedia summary, coordinates, population, country, timezone and what the place is known for. One call to ground an agent planning a trip. GET ?q=Jakarta (&lang=en|fr).
+
+```
+GET https://api.xynaptic.io/v1/destination-brief
+```
+
+### travel-weather — $0.02
+
+Xynaptic Travel Weather — 7-day daily forecast for any destination (open-meteo): min/max temperature, precipitation, wind, weather code, best-day hint for agents planning a trip. GET ?lat=-6.21&lon=106.85 or ?q=Jakarta.
+
+```
+GET https://api.xynaptic.io/v1/travel-weather
+```
+
+### route-brief — $0.02
+
+Xynaptic Route Brief — road itinerary between two points (OSRM): distance, duration, step-by-step directions and cross-border hint. Driving, walking or cycling. GET ?from=48.85,2.35&to=45.76,4.83 (&mode=driving|walking|cycling).
+
+```
+GET https://api.xynaptic.io/v1/route-brief
+```
+
+### trip-planner — $0.03
+
+Xynaptic Trip Planner FR — full train itinerary between two French stations or cities (SNCF): times, duration, transfers, best pick. GET ?from=Paris&to=Lyon (&date=&time=).
+
+```
+GET https://api.xynaptic.io/v1/trip-planner
+```
+
+<a id="energy"></a>
+## Energy (11)
+
+### energy-solar-forecast — $0.02
+
+Xynaptic Solar Forecast — 48h solar production forecast for a European region (radiation, cloud cover, peak hours, estimated output index). Parameter: ?region=fr (or lat/lon). No API key needed, real-time data.
+
+```
+GET https://api.xynaptic.io/v1/energy-solar-forecast
+```
+
+### energy-wind-forecast — $0.02
+
+Xynaptic Wind Forecast — 48h wind power forecast for a European region (wind speed at 100m, capacity factor estimate, gusts). Parameter: ?region=fr (or lat/lon). No API key needed.
+
+```
+GET https://api.xynaptic.io/v1/energy-wind-forecast
+```
+
+### energy-price — $0.02
+
+Xynaptic Energy Price — current electricity spot price (EUR/MWh) with 24h trend and hourly profile. Europe (awattar market data). Lightweight, real-time.
+
+```
+GET https://api.xynaptic.io/v1/energy-price
+```
+
+### energy-brief — $0.02
+
+Xynaptic Energy Brief Live — one-shot energy synthesis: spot price + trend, solar and wind forecast, renewable signals, agent-ready assessment. The carrefour of the energy vertical.
+
+```
+GET https://api.xynaptic.io/v1/energy-brief
+```
+
+### energy-opportunity — $0.05
+
+Xynaptic Energy Opportunity — the premium signal: cheapest consumption windows in the next 24h, renewable surplus detection, expected savings. Tells an agent WHEN to act: charge EV now or in 2h, run the dishwasher at 14:00. The decision product of the energy vertical.
+
+```
+GET https://api.xynaptic.io/v1/energy-opportunity
+```
+
+### energy-grid-status — $0.02
+
+Xynaptic Grid Status — current European grid health proxy: price volatility, renewable stress signals, load-shift recommendations. Will be enriched with ENTSO-E data (grid-status ENTSO-E access).
+
+```
+GET https://api.xynaptic.io/v1/energy-grid-status
+```
+
+### energy-charge-window — $0.03
+
+Xynaptic EV Charge Window — the optimal charging window for an electric vehicle: cheapest contiguous hours fitting the required charge (?kwh=50&region=fr), with renewable surplus preference, expected cost vs charging now. The EV driver decision product.
+
+```
+GET https://api.xynaptic.io/v1/energy-charge-window
+```
+
+### energy-battery-arbitrage — $0.05
+
+Xynaptic Battery Arbitrage — when to charge and when to discharge a battery/home storage in the next 24h: buy window (lowest prices), sell window (highest), expected spread. The storage owner decision product.
+
+```
+GET https://api.xynaptic.io/v1/energy-battery-arbitrage
+```
+
+### energy-demand — $0.02
+
+Xynaptic Energy Demand FR — live French electricity demand (RTE éCO2mix official): consumption MW, day-ahead forecast, CO2 rate g/kWh, per-fuel generation mix. Quarter-hourly freshness. GET (?date=YYYY-MM-DD, default today).
+
+```
+GET https://api.xynaptic.io/v1/energy-demand
+```
+
+### energy-interconnections — $0.02
+
+Xynaptic Energy Interconnections FR — live French cross-border power flows (RTE official): England, Italy, Germany-Belgium, Switzerland, Spain. GET ?date=YYYY-MM-DD.
+
+```
+GET https://api.xynaptic.io/v1/energy-interconnections
+```
+
+### gas-tariff-zone — $0.02
+
+Xynaptic Gas Tariff Zone — the official regulated gas price zone (1-6) for any French postcode, from CRE open data (9,700+ communes). Zone 1 = cheapest baseline, zone 6 = most expensive — know your gas cost level before comparing offers. GET ?cp=75001.
+
+```
+GET https://api.xynaptic.io/v1/gas-tariff-zone
 ```
 
 <a id="industry-commodities"></a>
-## Industry & Commodities (11)
+## Industry & Commodities (14)
 
 ### commodity-price — $0.02
 
@@ -1166,6 +1454,30 @@ Xynaptic Factory Status — the publicly known state of an industrial site: pres
 
 ```
 GET https://api.xynaptic.io/v1/industrial-factory-status
+```
+
+### industrial-trade-price — $0.03
+
+Xynaptic Industrial Trade Price — monthly unit value of EU imports by product and country of origin, from Eurostat Comext (customs value / net mass, EUR per tonne). Eleven months of history, with the monthly tonnage published alongside every price so a thin month cannot pass for a market. GET (?product=7208&origin=CN). Public source, redistributable under attribution. Not a market assessment: a customs code mixes grades, and Chinese steel volumes are reduced by anti-dumping duties.
+
+```
+GET https://api.xynaptic.io/v1/industrial-trade-price
+```
+
+### industrial-material-series — $0.5
+
+Xynaptic Material Series — twelve months of monthly price history for one material series, by origin: the published value, its USD conversion with the ECB rate and rate date, the 12-month median, min and max. GET ?series_id=steel.HRC.in. Sources: Eurostat Comext customs unit values (EU imports) and live futures where available. Coverage says what is and is not published.
+
+```
+GET https://api.xynaptic.io/v1/industrial-material-series
+```
+
+### industrial-material-compare — $1
+
+Xynaptic Material Compare — one material, every origin we cover, compared over twelve months: latest price per origin, 12-month median, gap to the cheapest, and the ranking a buyer needs to choose a supplier. GET ?series_prefix=steel.HRC. Same sources as Material Series; coverage block lists the origins not covered and why.
+
+```
+GET https://api.xynaptic.io/v1/industrial-material-compare
 ```
 
 <a id="property"></a>
@@ -1342,164 +1654,6 @@ Xynaptic Insurance Eligibility — general eligibility check + your legal rights
 GET https://api.xynaptic.io/v1/insurance-eligibility
 ```
 
-<a id="energy"></a>
-## Energy (11)
-
-### energy-solar-forecast — $0.02
-
-Xynaptic Solar Forecast — 48h solar production forecast for a European region (radiation, cloud cover, peak hours, estimated output index). Parameter: ?region=fr (or lat/lon). No API key needed, real-time data.
-
-```
-GET https://api.xynaptic.io/v1/energy-solar-forecast
-```
-
-### energy-wind-forecast — $0.02
-
-Xynaptic Wind Forecast — 48h wind power forecast for a European region (wind speed at 100m, capacity factor estimate, gusts). Parameter: ?region=fr (or lat/lon). No API key needed.
-
-```
-GET https://api.xynaptic.io/v1/energy-wind-forecast
-```
-
-### energy-price — $0.02
-
-Xynaptic Energy Price — current electricity spot price (EUR/MWh) with 24h trend and hourly profile. Europe (awattar market data). Lightweight, real-time.
-
-```
-GET https://api.xynaptic.io/v1/energy-price
-```
-
-### energy-brief — $0.02
-
-Xynaptic Energy Brief Live — one-shot energy synthesis: spot price + trend, solar and wind forecast, renewable signals, agent-ready assessment. The carrefour of the energy vertical.
-
-```
-GET https://api.xynaptic.io/v1/energy-brief
-```
-
-### energy-opportunity — $0.05
-
-Xynaptic Energy Opportunity — the premium signal: cheapest consumption windows in the next 24h, renewable surplus detection, expected savings. Tells an agent WHEN to act: charge EV now or in 2h, run the dishwasher at 14:00. The decision product of the energy vertical.
-
-```
-GET https://api.xynaptic.io/v1/energy-opportunity
-```
-
-### energy-grid-status — $0.02
-
-Xynaptic Grid Status — current European grid health proxy: price volatility, renewable stress signals, load-shift recommendations. Will be enriched with ENTSO-E data (grid-status ENTSO-E access).
-
-```
-GET https://api.xynaptic.io/v1/energy-grid-status
-```
-
-### energy-charge-window — $0.03
-
-Xynaptic EV Charge Window — the optimal charging window for an electric vehicle: cheapest contiguous hours fitting the required charge (?kwh=50&region=fr), with renewable surplus preference, expected cost vs charging now. The EV driver decision product.
-
-```
-GET https://api.xynaptic.io/v1/energy-charge-window
-```
-
-### energy-battery-arbitrage — $0.05
-
-Xynaptic Battery Arbitrage — when to charge and when to discharge a battery/home storage in the next 24h: buy window (lowest prices), sell window (highest), expected spread. The storage owner decision product.
-
-```
-GET https://api.xynaptic.io/v1/energy-battery-arbitrage
-```
-
-### energy-demand — $0.02
-
-Xynaptic Energy Demand FR — live French electricity demand (RTE éCO2mix official): consumption MW, day-ahead forecast, CO2 rate g/kWh, per-fuel generation mix. Quarter-hourly freshness. GET (?date=YYYY-MM-DD, default today).
-
-```
-GET https://api.xynaptic.io/v1/energy-demand
-```
-
-### energy-interconnections — $0.02
-
-Xynaptic Energy Interconnections FR — live French cross-border power flows (RTE official): England, Italy, Germany-Belgium, Switzerland, Spain. GET ?date=YYYY-MM-DD.
-
-```
-GET https://api.xynaptic.io/v1/energy-interconnections
-```
-
-### gas-tariff-zone — $0.02
-
-Xynaptic Gas Tariff Zone — the official regulated gas price zone (1-6) for any French postcode, from CRE open data (9,700+ communes). Zone 1 = cheapest baseline, zone 6 = most expensive — know your gas cost level before comparing offers. GET ?cp=75001.
-
-```
-GET https://api.xynaptic.io/v1/gas-tariff-zone
-```
-
-<a id="news"></a>
-## News (8)
-
-### news-eu — $0.02
-
-Xynaptic EU News v2 — structured events from Europe (last 3h): importance, lifecycle, entities, geography, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-eu
-```
-
-### news-tech — $0.02
-
-Xynaptic Tech News v2 — structured events (AI/LLM, GPU, quantum computing, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-tech
-```
-
-### news-us — $0.02
-
-Xynaptic US News v2 — structured events from the United States (last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-us
-```
-
-### news-asia — $0.02
-
-Xynaptic Asia News v2 — structured events across Asia (China, Japan, India, Korea, ASEAN, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-asia
-```
-
-### news-mideast — $0.02
-
-Xynaptic Middle East News v2 — structured events (geopolitics, energy, conflicts, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-mideast
-```
-
-### news-russia — $0.02
-
-Xynaptic Russia News v2 — structured events (politics, economy, Ukraine war, last 3h): importance, lifecycle, entities, sectors, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-russia
-```
-
-### news-world — $0.02
-
-Xynaptic World News Briefing v2 — curated global events (importance >= medium) aggregated from all 7 Xynaptic news feeds, cross-feed deduplicated with reinforced verification. The executive briefing for busy agents. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-world
-```
-
-### news-stars — $0.02
-
-Xynaptic Stars & Awards v2 — structured events (celebrities, cinema, awards, Nobel Prize, last 3h): importance, lifecycle, entities, multi-source verification, agent-ready actions. Refreshed every 2 hours.
-
-```
-GET https://api.xynaptic.io/v1/news-stars
-```
-
 <a id="health"></a>
 ## Health (8)
 
@@ -1567,174 +1721,8 @@ Xynaptic Health News — live health/medicine press feed (Google News RSS): real
 GET https://api.xynaptic.io/v1/health-news
 ```
 
-<a id="jobs-public"></a>
-## Jobs & Public (16)
-
-### ao — $0.05
-
-Xynaptic AO Digest — live French public procurement notices (BOAMP), ALL departments. GET ?dept=75 (optional) & ?metier=plomberie (optional): recent tenders with buyer, deadline, descriptors and link. National coverage, refreshed every 2h.
-
-```
-GET https://api.xynaptic.io/v1/ao
-```
-
-### legal-brief — $0.02
-
-Xynaptic Legal Brief FR — French legal watch by keyword: official sources (Légifrance, service-public.gouv.fr, ministères) search results with titles, links and snippets — labor law, contracts, regulations. GET ?q=licenciement.
-
-```
-GET https://api.xynaptic.io/v1/legal-brief
-```
-
-### tender-search — $0.02
-
-Xynaptic Tender Search — French public procurement notices (BOAMP): search tenders by keyword, buyer, department, last N days. GET ?q=informatique (&buyer=&dept=&days=&limit=).
-
-```
-GET https://api.xynaptic.io/v1/tender-search
-```
-
-### job-market-brief — $0.02
-
-Xynaptic Job Market Brief — recruitment tensions for any French department, from the official BMO survey (France Travail / Dares, 2026): top-10 hardest-to-fill jobs, or one job's hiring projects and difficulty share. GET ?dept=45 (&metier=infirmier).
-
-```
-GET https://api.xynaptic.io/v1/job-market-brief
-```
-
-### job-search — $0.02
-
-Xynaptic Job Search — live French job offers from the official France Travail API v2: keyword + department + contract type filters, up to 10 offers with title, employer, location, contract, salary when published, and the France Travail application URL. GET ?q=infirmier&dept=45 (&contrat=CDI).
-
-```
-GET https://api.xynaptic.io/v1/job-search
-```
-
-### economy-news-fr — $0.02
-
-Xynaptic News Economy FR — the live French economy press feed: latest macro and business news from a real web search (title, URL, source domain), optionally LLM-summarized. Completes the energy and company domains with the economic context. GET ?topic=marches (&summarize=true) — topics: marches (default), emploi, immobilier, energie.
-
-```
-GET https://api.xynaptic.io/v1/economy-news-fr
-```
-
-### artisan-plombier — $0.02
-
-Xynaptic Plombier Search — find plombiers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-plombier
-```
-
-### artisan-electricien — $0.02
-
-Xynaptic Electricien Search — find electriciens in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-electricien
-```
-
-### artisan-menuisier — $0.02
-
-Xynaptic Menuisier Search — find menuisiers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-menuisier
-```
-
-### artisan-chauffagiste — $0.02
-
-Xynaptic Chauffagiste Search — find chauffagistes in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-chauffagiste
-```
-
-### artisan-carreleur — $0.02
-
-Xynaptic Carreleur Search — find carreleurs in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-carreleur
-```
-
-### artisan-peintre — $0.02
-
-Xynaptic Peintre en batiment Search — find peintre en batiments in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-peintre
-```
-
-### artisan-jardinier — $0.02
-
-Xynaptic Paysagiste jardinier Search — find paysagiste jardiniers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-jardinier
-```
-
-### artisan-couvreur — $0.02
-
-Xynaptic Couvreur Search — find couvreurs in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-couvreur
-```
-
-### artisan-macon — $0.02
-
-Xynaptic Macon Search — find macons in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-macon
-```
-
-### artisan-serrurier — $0.02
-
-Xynaptic Serrurier Search — find serruriers in any French department: official companies registry (active businesses only). GET ?dept=69 (&city= optional). Returns name, city, SIREN. Official French open data.
-
-```
-GET https://api.xynaptic.io/v1/artisan-serrurier
-```
-
-<a id="travel-tourism"></a>
-## Travel & Tourism (4)
-
-### destination-brief — $0.02
-
-Xynaptic Destination Brief — travel context for any city: Wikipedia summary, coordinates, population, country, timezone and what the place is known for. One call to ground an agent planning a trip. GET ?q=Jakarta (&lang=en|fr).
-
-```
-GET https://api.xynaptic.io/v1/destination-brief
-```
-
-### travel-weather — $0.02
-
-Xynaptic Travel Weather — 7-day daily forecast for any destination (open-meteo): min/max temperature, precipitation, wind, weather code, best-day hint for agents planning a trip. GET ?lat=-6.21&lon=106.85 or ?q=Jakarta.
-
-```
-GET https://api.xynaptic.io/v1/travel-weather
-```
-
-### route-brief — $0.02
-
-Xynaptic Route Brief — road itinerary between two points (OSRM): distance, duration, step-by-step directions and cross-border hint. Driving, walking or cycling. GET ?from=48.85,2.35&to=45.76,4.83 (&mode=driving|walking|cycling).
-
-```
-GET https://api.xynaptic.io/v1/route-brief
-```
-
-### trip-planner — $0.03
-
-Xynaptic Trip Planner FR — full train itinerary between two French stations or cities (SNCF): times, duration, transfers, best pick. GET ?from=Paris&to=Lyon (&date=&time=).
-
-```
-GET https://api.xynaptic.io/v1/trip-planner
-```
-
-<a id="developer-tools"></a>
-## Developer Tools (6)
+<a id="dev-kit"></a>
+## Dev Kit (6)
 
 ### code-review — $0.05
 
@@ -1784,6 +1772,41 @@ Xynaptic Security Review — audit code or config for security flaws: { content:
 GET https://api.xynaptic.io/v1/security-review
 ```
 
+<a id="leisure-going-out"></a>
+## Leisure & going out (4)
+
+### restaurant-top — $0.1
+
+Xynaptic Restaurant Top — editorial fine-dining ranking for one city: Michelin stars, chef, 0-100 score with breakdown, address, phone, e-mail, booking link and hygiene signal. GET ?city=paris (&limit=). Call without city to list the 88 available cities.
+
+```
+GET https://api.xynaptic.io/v1/restaurant-top
+```
+
+### restaurant-detail — $0.05
+
+Xynaptic Restaurant Detail — one full record: why it ranks, score breakdown, contacts (phone, e-mail, booking link), opening hours when OpenStreetMap has them, official hygiene check with source and date, citations. GET ?id=rest-guy-savoy-paris (or ?name=&city=).
+
+```
+GET https://api.xynaptic.io/v1/restaurant-detail
+```
+
+### restaurant-search — $0.03
+
+Xynaptic Restaurant Search — filter and facet search inside one restaurant zone: free-text on name and brand (?q=), cuisine (?cuisine=italien), brand, place type (?amenity=restaurant|cafe|bar), open-now honest against OpenStreetMap hours (?open_now=1), with pagination and facet counts over the matching set. Same merged layer as restaurant-nearby (OSM ODbL + Overture CDLA, addresses from BAN/SIRENE): each record says which bases know it. GET ?city=paris&cuisine=italien&open_now=1&limit=25.
+
+```
+GET https://api.xynaptic.io/v1/restaurant-search
+```
+
+### restaurant-nearby — $0.05
+
+Xynaptic Restaurant Nearby — places to eat and drink around a point or across a city zone, merged from two independent bases: OpenStreetMap (ODbL) and Overture Maps Places (CDLA). Each record states which bases know it, and places Overture declares closed are removed. Street addresses are completed from the French national address base (BAN) and SIRENE (INSEE), both under Licence Ouverte 2.0, and address_source on each record says where its address came from. open_now is null when the hours are missing or unreadable, never guessed. Weekly dated snapshots, version and data_as_of in every response. Coverage grows wave by wave — France first, then other regions — and the live list of zones with their counts is free at /v1/restaurant-nearby/zones.
+
+```
+GET https://api.xynaptic.io/v1/restaurant-nearby
+```
+
 <a id="audit-security"></a>
 ## Audit & Security (9)
 
@@ -1829,7 +1852,7 @@ GET https://api.xynaptic.io/v1/security-sim
 
 ### wallet-watch — $12
 
-Xynaptic Wallet Watch — continuous monitoring of an EVM wallet against address-poisoning look-alikes. Two-step subscription: POST /v1/wallet-watch/register { wallet, network (base|polygon), webhook_url?, refs? } then POST /v1/wallet-watch/status { wallet, network, refs? }. refs accepts up to 5 extra client wallets whose look-alikes are also flagged; unofficial-token look-alike transfers are reported as suspects_info (informational). Returns txs_checked, suspects[], suspects_info[], refs_watched[], last_checked. 12 USD/month per watched wallet.
+Xynaptic Wallet Watch — continuous monitoring of an EVM wallet against address-poisoning look-alikes. Prepaid pass (no subscription): POST /v1/wallet-watch/pass { months: 1|3|12 } → pass_id|pass_secret (12/30/120 USDC, 30/90/365 days), then POST /v1/wallet-watch/register { wallet, network (base|polygon|arbitrum|robinhood), webhook_url?, refs? } with header X-WWPASS: pass_id|pass_secret, then POST /v1/wallet-watch/status { wallet, network, refs? } — free while pass is active. Returns txs_checked, suspects[], suspects_info[], refs_watched[], last_checked. Check pass: POST /v1/wallet-watch/pass/status { pass_id, pass_secret }.
 
 ```
 GET https://api.xynaptic.io/v1/wallet-watch
@@ -1857,33 +1880,4 @@ Xynaptic Route Watch History — availability history of a registered target: up
 
 ```
 GET https://api.xynaptic.io/v1/route-watch-history
-```
-
-<a id="newly-deployed"></a>
-## Newly deployed (3)
-
-Live and paid, but not yet placed in a domain on the docs page.
-
-### industrial-trade-price — $0.03
-
-Xynaptic Industrial Trade Price — monthly unit value of EU imports by product and country of origin, from Eurostat Comext (customs value / net mass, EUR per tonne). Eleven months of history, with the monthly tonnage published alongside every price so a thin month cannot pass for a market. GET (?product=7208&origin=CN). Public source, redistributable under attribution. Not a market assessment: a customs code mixes grades, and Chinese steel volumes are reduced by anti-dumping duties.
-
-```
-GET https://api.xynaptic.io/v1/industrial-trade-price
-```
-
-### industrial-material-series — $0.5
-
-Xynaptic Material Series — twelve months of monthly price history for one material series, by origin: the published value, its USD conversion with the ECB rate and rate date, the 12-month median, min and max. GET ?series_id=steel.HRC.in. Sources: Eurostat Comext customs unit values (EU imports) and live futures where available. Coverage says what is and is not published.
-
-```
-GET https://api.xynaptic.io/v1/industrial-material-series
-```
-
-### industrial-material-compare — $1
-
-Xynaptic Material Compare — one material, every origin we cover, compared over twelve months: latest price per origin, 12-month median, gap to the cheapest, and the ranking a buyer needs to choose a supplier. GET ?series_prefix=steel.HRC. Same sources as Material Series; coverage block lists the origins not covered and why.
-
-```
-GET https://api.xynaptic.io/v1/industrial-material-compare
 ```
