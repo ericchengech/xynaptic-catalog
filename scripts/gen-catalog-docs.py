@@ -49,7 +49,12 @@ def _depot():
             except Exception:
                 pass
         d = os.path.dirname(d)
-    return os.path.expanduser("~/xynaptic/CURRENT/xynaptic-catalog")
+    # 26/12 : le depot de travail vit dans ~/work/xynaptic-catalog sur le VPS.
+    for cand in (os.path.expanduser("~/work/xynaptic-catalog"),
+                 os.path.expanduser("~/xynaptic/CURRENT/xynaptic-catalog")):
+        if os.path.isdir(cand):
+            return cand
+    return os.path.expanduser("~/work/xynaptic-catalog")
 
 
 DEPOT = _depot()
