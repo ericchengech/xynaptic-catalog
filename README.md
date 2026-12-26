@@ -6,7 +6,7 @@
 
 
 
-**223 pay-per-request data & AI APIs — full agent ecosystem: 19 domains + 3 agent skills, 10 AI vertical agents (OpenAI-compatible /v1/chat/completions with streaming), MCP server at mcp.xynaptic.io/mcp, travel & tourism (destination briefs, weather, routes, train trip planner), worldwide airport briefs, official FAA NOTAMs (airport & geospatial), invoice factoring risk (debtor & portfolio scoring), fiat↔USDC best-rail rates, pre-transaction wallet screening, crypto global metrics & movers (CMC), French legal watch, live French jobs (France Travail API) & recruitment tensions (BMO Dares), supplier compliance screening, used-car dealer check (anti-fraud before buying), the first x402-paid agent SKILLS (supplier due-diligence, payment fraud screening, crypto token audit — method + bundled data calls), battery-metals EV brief (lithium, copper, platinum, palladium), live French electricity demand & cross-border flows (RTE éCO2mix), ephemeral storage, watches, prepaid tickets. No API key. No mandatory subscription. Pay in USDC via [x402](https://x402.org) on Base, Solana, Arbitrum or Polygon — and in USDG on Robinhood Chain.**
+**223 pay-per-request data & AI APIs — full agent ecosystem: 19 domains + 3 agent skills, 10 AI vertical agents (OpenAI-compatible /v1/chat/completions with streaming), MCP server at mcp.xynaptic.io/mcp, travel & tourism (destination briefs, weather, routes, train trip planner), worldwide airport briefs, official FAA NOTAMs (airport & geospatial), invoice factoring risk (debtor & portfolio scoring), fiat↔USDC best-rail rates, pre-transaction wallet screening, crypto global metrics & movers (CMC), French legal watch, live French jobs (France Travail API) & recruitment tensions (BMO Dares), supplier compliance screening, used-car dealer check (anti-fraud before buying), the first x402-paid agent SKILLS (supplier due-diligence, payment fraud screening, crypto token audit — method + bundled data calls), battery-metals EV brief (lithium, copper, platinum, palladium), live French electricity demand & cross-border flows (RTE éCO2mix), ephemeral storage, watches, prepaid tickets. No API key. No subscription. Pay in USDC via [x402](https://x402.org) on Base, Solana, Arbitrum or Polygon — and in USDG on Robinhood Chain.**
 
 ```
 GET https://api.xynaptic.io/v1/energy-price
@@ -22,61 +22,13 @@ GET https://api.xynaptic.io/v1/energy-price
 **Machine-readable catalog (free):** https://api.xynaptic.io
 **Live activity counter (free):** https://api.xynaptic.io/v1/popularity
 
-## Monthly plans (no account, pay in USDC via x402)
+## Prepaid pass — wallet-watch
 
-Per-call is the default. A monthly plan replaces the per-call wallet dance with a
-quota of **units** (`units = price_usd × 100`, so a $0.02 call costs 2 units).
-Overage always falls back to pay-per-call x402 — a call is never blocked.
-
-| Plan | Price | Scope | Quota |
-|---|---|---|---|
-| `llm` | $9/mo | 14 `ai-*` endpoints | 2,500 units · 100/h |
-| `starter` | $15/mo | full catalog | 1,000 units · 200/h |
-| `median` | $29/mo | full catalog | 3,000 units · 400/h |
-| `pro` | $49/mo | full catalog | 8,000 units · 800/h |
-| `devkit` | $15/mo | 6 dev endpoints | 1,000 units · 100/h |
-| `security` — **Audit & Security** | $19/mo | **8 audit endpoints** (7 routes; `wallet-watch` is a prepaid pass) | 1,000 units · 250/h |
-| `svc-<service>` | $4/mo | **one service only** (16 AI Skills endpoints) | 570 units · 20–57/h |
-
-The hourly ceiling is set per plan and must stay **at or above the cost of the most expensive
-service in scope** (`security-sim` costs 100 units, hence 250/h on the security pack). A plan
-that cannot serve its own priciest endpoint is a promise the API cannot keep.
-
-`POST https://api.xynaptic.io/v1/sub-buy` with `{"plan":"security"}` returns the x402
-challenge (19 USDC / 30 days), then the `sub_key` works as a Bearer token on every
-in-scope endpoint (or `XYNAPTIC_SUB_KEY` for the MCP server).
-
-### Per-service plans ($4/mo)
-
-Every AI Skills endpoint except the composite `ai-brief-me` bundle can be subscribed to
-**on its own** for $4/month, with the same `sub_key` mechanics:
-
-`ai-chat` · `ai-search` · `ai-agent` · `ai-company` · `ai-finance` · `ai-energy` ·
-`ai-health` · `ai-property` · `ai-insurance` · `ai-industry` · `ai-bank` ·
-`ai-translate` · `ai-validate` · `skill-crypto-token-audit` ·
-`skill-payment-fraud-screening` · `skill-supplier-due-diligence`
-
-```bash
-curl -X POST https://api.xynaptic.io/v1/sub-buy -d '{"plan":"svc-ai-chat"}'
-# 402 challenge: 4 USDC / 30 days, then the response carries the sub_key
-```
-
-570 units per month, i.e. about **$5.70 of calls for $4** (−30 % vs pay-per-call):
-285 `ai-chat` calls, 57 `ai-company` calls, 22 `skill-*` calls. Hourly caps follow the
-same arithmetic (28/h for `ai-chat` and `ai-search`, 20/h for the other `ai-*`, 50/h for
-the `skill-*`). The relay enforces the scope: any other endpoint returns
-`403 endpoint_not_in_plan` and falls back to pay-per-call — never blocked. `ai-brief-me`
-is a store bundle, it has no per-service plan.
-
-**Audit & Security pack ($19/mo)** — the 8 audit endpoints only:
-`mcp-audit` · `repo-security-audit` · `repo-security-audit-large` (same route, $2/call tier beyond 20 files) ·
-`domain-ownership-proof` · `security-sim` · `route-watch` · `route-watch-register` ·
-`route-watch-history`. Equity/SEC `security-*` services stay pay-per-call.
-
-**Standalone**: `wallet-watch` (address-poisoning watch, one wallet + one network, webhook alerts)
-is sold as a **prepaid pass**, not a subscription: `POST /v1/wallet-watch/pass { months: 1|3|12 }`
-→ 12 / 30 / 120 USDC for 30 / 90 / 365 days, then `POST /v1/wallet-watch/register` with
-`X-WWPASS: pass_id|pass_secret`. `POST /v1/wallet-watch/status` is free while the pass is active.
+No monthly plans: every Xynaptic service is pay-per-call. `wallet-watch` (address-poisoning watch,
+one wallet + one network, webhook alerts) is sold as a **prepaid pass**, not a subscription:
+`POST /v1/wallet-watch/pass { months: 1|3|12 }` → 12 / 30 / 120 USDC for 30 / 90 / 365 days,
+then `POST /v1/wallet-watch/register` with `X-WWPASS: pass_id|pass_secret`.
+`POST /v1/wallet-watch/status` is free while the pass is active.
 
 ## Full service reference (new)
 
@@ -121,13 +73,7 @@ Six developer tools that run on flash-class frontier models (GLM-5.3-Flash / Dee
 | `error-explain` | Paste a stacktrace, get the root cause explained with a concrete fix | `error` (stacktrace or error text) | $0.03 |
 | `security-review` | Security audit of code or config: vulnerabilities, secrets exposure, injection risks, hardening advice | `content` (code or config, multi-format) | $0.05 |
 
-**Dev Kit subscription — $15/mo for coding agents.** 1,000 units/month (100/hour cap) covering all 6 dev endpoints. Everything else stays pay-per-call.
-```
-POST https://api.xynaptic.io/v1/sub-buy
-{ "plan": "devkit" }
--> 402 x402 $15 USDC -> sign -> sub_key
-Authorization: Bearer *** on the 6 dev endpoints
-```
+Dev Kit endpoints are pay-per-call like the rest of the catalog — no subscription.
 ```
 POST https://api.xynaptic.io/v1/code-review
 -> 402 Payment Required (price: $0.05)
