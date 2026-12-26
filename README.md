@@ -35,7 +35,7 @@ Overage always falls back to pay-per-call x402 — a call is never blocked.
 | `median` | $29/mo | full catalog | 3,000 units · 400/h |
 | `pro` | $49/mo | full catalog | 8,000 units · 800/h |
 | `devkit` | $15/mo | 6 dev endpoints | 1,000 units · 100/h |
-| `security` — **Audit & Security** | $19/mo | **9 audit endpoints** (8 routes) | 1,000 units · 250/h |
+| `security` — **Audit & Security** | $19/mo | **8 audit endpoints** (7 routes; `wallet-watch` is a prepaid pass) | 1,000 units · 250/h |
 | `svc-<service>` | $4/mo | **one service only** (16 AI Skills endpoints) | 570 units · 20–57/h |
 
 The hourly ceiling is set per plan and must stay **at or above the cost of the most expensive
@@ -100,7 +100,7 @@ Every service, detailed per domain — **What it does** (description, sources) a
 | 🚆 Rail | 8 | `rail-departures` · `rail-train-status` · `rail-disruptions` |
 | 🗺 Travel & Tourism | 4 | `destination-brief` · `travel-weather` · `trip-planner` |
 | ⚡ Energy | 11 | `energy-price` · `energy-charge-window` · `energy-demand` |
-| 🏭 Industry & Commodities | 11 | `commodity-price` · `industrial-supply` · `supplier-compliance` |
+| 🏭 Industry & Commodities | 14 | `commodity-price` · `industrial-supply` · `supplier-compliance` |
 | 🏠 Property | 11 | `property-valuation` · `property-price` · `property-risk` |
 | 🛡️ Insurance | 10 | `insurance-policy` · `insurance-profile` · `insurance-eligibility` |
 | 🏥 Health | 8 | `health-drug-info` · `health-clinical-trials` · `health-news` |

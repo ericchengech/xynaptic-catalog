@@ -323,6 +323,28 @@ def compter(chemin, motif, valeur, rapports):
     return True
 
 
+def compter_domaines(taxo, rapports):
+    """Aligne les compteurs par domaine des deux tables (README + docs/services).
+    Sans cela, llms-full regenerait 14 services Industry mais la table disait encore 11."""
+    total_change = False
+    for rel in ("README.md", os.path.join("docs", "services", "README.md")):
+        chemin = os.path.join(DEPOT, rel)
+        if not os.path.exists(chemin):
+            continue
+        s = open(chemin, encoding="utf8").read()
+        neuf = s
+        for titre, eps in taxo:
+            nom = nom_propre(titre)
+            motif = re.compile(r'^(\|[^\n|]*?' + re.escape(nom) + r' \| )(\d+)( \|)', re.M)
+            neuf = motif.sub(lambda m, n=len(eps): m.group(1) + str(n) + m.group(3), neuf)
+        if neuf != s:
+            rapports.append(("~", f"{rel} (compteurs par domaine)"))
+            if not MODE_CHECK:
+                open(chemin, "w", encoding="utf8").write(neuf)
+            total_change = True
+    return total_change
+
+
 def main():
     catalogue = json.loads(lire(CATALOGUE, OFF_CAT))
     cat_par_nom = {s["service"]: s for s in catalogue["services"]}
@@ -396,6 +418,7 @@ def main():
     change |= compter("README.md", r"(\*\*)([0-9]+)( pay-per-request data & AI APIs)", total, rapports)
     change |= compter("docs/services/README.md", r"(\*\*)([0-9]+)( services across [0-9]+ domains\*\*)", total, rapports)
     change |= compter("package.json", r'("description": "Xynaptic MCP — )([0-9]+)( pay-per-request)', total, rapports)
+    change |= compter_domaines(taxo, rapports)
 
     for tag, f in rapports:
         print(f"  {tag} {f}")

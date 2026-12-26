@@ -18,12 +18,12 @@
 | Rail | 8 | [`rail-transport-fr.md`](rail-transport-fr.md) |
 | Travel & Tourism | 4 | [`travel-navigation.md`](travel-navigation.md) |
 | Energy | 11 | [`energy-grid.md`](energy-grid.md) |
-| Industry & Commodities | 11 | [`industrial-commodities.md`](industrial-commodities.md) |
+| Industry & Commodities | 14 | [`industrial-commodities.md`](industrial-commodities.md) |
 | Property | 11 | [`real-estate-fr.md`](real-estate-fr.md) |
 | Insurance | 10 | [`insurance.md`](insurance.md) |
 | Health | 8 | [`health-medical.md`](health-medical.md) |
 | Dev Kit | 6 | [`dev-kit.md`](dev-kit.md) — code review, fix, refactor, test generation, error explanation, security audit |
-| Leisure & going out | 3 | [`leisure-going-out.md`](leisure-going-out.md) — restaurant ranking, record detail, faceted search (139 restaurants, 88 cities) |
+| Leisure & going out | 4 | [`leisure-going-out.md`](leisure-going-out.md) — restaurant ranking, record detail, faceted search (139 restaurants, 88 cities) |
 | Audit & Security | 9 | [`audit-security.md`](audit-security.md) — MCP audit, repo audit, ownership proof, attack sim, wallet watch, route watch |
 
 Prefer no per-call blockchain payments? `POST /v1/ticket-buy` (0.5–20 USDC, 90 days), then consume any service with the `X-TICKET` header at 20% off. Status check free.
