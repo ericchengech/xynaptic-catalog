@@ -29,7 +29,7 @@ Xynaptic provides real-time, verifiable data for AI agents: French company regis
 
 ## Trust & verification
 - Live trust: https://api.xynaptic.io/trust (machine) and https://xynaptic.io/#listings (human)
-- Independently verified (own grades, measured 2026-11-13): Market402 95.0/100 grade A, Glama MCP Grade A, x402-trust verified (avg 78.6), x402-list #100 of 496, Lumière PayCheck paid-tested (222 endpoints, 94 proceed / 128 caution), vet402 paid settlement delivered; x402 Register grade B 76.4; SCVD passport EXPIRED. Full list: https://xynaptic.io/#listings
+- Independently verified (own grades, measured 2026-12-27): Market402 94.3/100 grade A (231 endpoints, p50 227 ms; weekly W52 95.0), Glama MCP Grade A, x402-trust verified (avg 78.6), x402-list #100 of 496, Lumière PayCheck paid-tested (222 endpoints, 94 proceed / 128 caution), vet402 paid settlement delivered; x402 Register grade B 76.4; SCVD passport EXPIRED. Full list: https://xynaptic.io/#listings
 - Client: https://www.npmjs.com/package/xynaptic-mcp
 - Open catalog: https://github.com/ericchengech/xynaptic-catalog
 
