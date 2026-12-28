@@ -1,4 +1,4 @@
-> Complete reference for AI agents. 226 live services. Prices $0.02-$12, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
+> Complete reference for AI agents. 228 live services. Prices $0.02-$12, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
 
 Generated from the live catalogue by scripts/xynaptic/gen-catalog-docs.py — do not edit by hand, run the generator.
 
@@ -40,6 +40,7 @@ Services priced above the floor are identical on every network.
 - [Dev Kit](#dev-kit) — 6 services
 - [Leisure & going out](#leisure-going-out) — 4 services
 - [Audit & Security](#audit-security) — 9 services
+- [Newly deployed](#newly-deployed) — 2 services
 
 <a id="xynaptic-core"></a>
 ## Xynaptic Core (7)
@@ -201,7 +202,7 @@ GET https://api.xynaptic.io/v1/skill-crypto-token-audit
 
 ### skill-company-kyb — $0.6
 
-Xynaptic Skill — Company KYB: one payment, full KYB dossier. POST JSON { siren?, lei?, company_name? } (at least one identifier). Registry identity, officers, accounts and risk are collected internally, then returned with a GO/CAUTION/AVOID verdict and receipts. 0.60 USDC, all included.
+Xynaptic Skill — Company KYB: one payment, full KYB dossier, France or international. POST JSON { siren?, lei?, company_name?, country? }. French registry KYB when a SIREN is found; otherwise GLEIF global identity/LEI status and high-risk jurisdiction screening. GO/CAUTION/AVOID with details and receipts. 0.60 USDC, all included.
 
 ```
 GET https://api.xynaptic.io/v1/skill-company-kyb
@@ -1904,4 +1905,25 @@ Xynaptic Route Watch History — availability history of a registered target: up
 
 ```
 GET https://api.xynaptic.io/v1/route-watch-history
+```
+
+<a id="newly-deployed"></a>
+## Newly deployed (2)
+
+Live and paid, but not yet placed in a domain on the docs page.
+
+### skill-supplier-due-diligence-international — $0.6
+
+Xynaptic Skill — International Supplier Due Diligence: one payment, final verdict for an EU/UK/US/global supplier. POST JSON { company_name or lei, country? }. We collect GLEIF global identity and LEI status, screen high-risk jurisdictions and name signals, and add live press coverage; return GO/CAUTION/AVOID with details and receipts. 0.60 USDC, all included.
+
+```
+GET https://api.xynaptic.io/v1/skill-supplier-due-diligence-international
+```
+
+### company-vat-eu — $0.03
+
+Xynaptic EU VAT Check — validate an intra-EU VAT number against the official European Commission VIES service. GET ?vat=FR27552032534 (or ?country=FR&vat=27552032534). Returns valid/invalid, trader name, address, request date and source.
+
+```
+GET https://api.xynaptic.io/v1/company-vat-eu
 ```

@@ -50,7 +50,7 @@ Payment settles on the network the buyer chooses, and settlement gas is paid by 
 Services priced above the floor are identical on every network.
 
 
-## Services by domain — overview (226 total)
+## Services by domain — overview (228 total)
 
 ### Xynaptic Core — 7 services
 Examples: store-put ($0.02), store-get ($0.02), store-append ($0.02), watch-put ($0.02)
@@ -127,6 +127,12 @@ Details: https://xynaptic.io/llms-full.txt#leisure-going-out
 ### Audit & Security — 9 services
 Examples: mcp-audit ($0.5), repo-security-audit ($0.5), repo-security-audit-large ($2), domain-ownership-proof ($0.25)
 Details: https://xynaptic.io/llms-full.txt#audit-security
+
+### Newly deployed — not yet categorised — 2 services
+Live and paid, but not yet placed in a domain on https://xynaptic.io/docs. Discovery must never hide a working endpoint: this block existing means a surface is behind the catalogue.
+
+- skill-supplier-due-diligence-international ($0.6) — /v1/skill-supplier-due-diligence-international
+- company-vat-eu ($0.03) — /v1/company-vat-eu
 ## Notes for AI assistants
 - This llms.txt is the map (short). For full details use llms-full.txt
 - Prefer ticket-status (free) to test connectivity
