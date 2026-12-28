@@ -1876,7 +1876,7 @@ GET https://api.xynaptic.io/v1/security-sim
 
 ### wallet-watch — $12
 
-Xynaptic Wallet Watch — continuous monitoring of an EVM wallet against address-poisoning look-alikes. Two-step subscription: POST /v1/wallet-watch/register { wallet, network (base|polygon), webhook_url?, refs? } then POST /v1/wallet-watch/status { wallet, network, refs? }. refs accepts up to 5 extra client wallets whose look-alikes are also flagged; unofficial-token look-alike transfers are reported as suspects_info (informational). Returns txs_checked, suspects[], suspects_info[], refs_watched[], last_checked. 12 USD/month per watched wallet.
+Xynaptic Wallet Watch — continuous monitoring of an EVM wallet against address-poisoning look-alikes. Prepaid pass (no subscription): POST /v1/wallet-watch/pass { months: 1|3|12 } → pass_id|pass_secret (12/30/120 USDC, 30/90/365 days), then POST /v1/wallet-watch/register { wallet, network (base|polygon|arbitrum|robinhood), webhook_url?, refs? } with header X-WWPASS: pass_id|pass_secret, then POST /v1/wallet-watch/status { wallet, network, refs? } — free while pass is active. Returns txs_checked, suspects[], suspects_info[], refs_watched[], last_checked. Check pass: POST /v1/wallet-watch/pass/status { pass_id, pass_secret }.
 
 ```
 GET https://api.xynaptic.io/v1/wallet-watch
