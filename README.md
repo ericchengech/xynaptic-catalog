@@ -6,7 +6,7 @@
 
 
 
-**223 pay-per-request data & AI APIs — full agent ecosystem: 19 domains + 3 agent skills, 10 AI vertical agents (OpenAI-compatible /v1/chat/completions with streaming), MCP server at mcp.xynaptic.io/mcp, travel & tourism (destination briefs, weather, routes, train trip planner), worldwide airport briefs, official FAA NOTAMs (airport & geospatial), invoice factoring risk (debtor & portfolio scoring), fiat↔USDC best-rail rates, pre-transaction wallet screening, crypto global metrics & movers (CMC), French legal watch, live French jobs (France Travail API) & recruitment tensions (BMO Dares), supplier compliance screening, used-car dealer check (anti-fraud before buying), the first x402-paid agent SKILLS (supplier due-diligence, payment fraud screening, crypto token audit — method + bundled data calls), battery-metals EV brief (lithium, copper, platinum, palladium), live French electricity demand & cross-border flows (RTE éCO2mix), ephemeral storage, watches, prepaid tickets. No API key. No subscription. Pay in USDC via [x402](https://x402.org) on Base, Solana, Arbitrum or Polygon — and in USDG on Robinhood Chain.**
+**226 pay-per-request data & AI APIs — full agent ecosystem: 19 domains + 3 agent skills, 10 AI vertical agents (OpenAI-compatible /v1/chat/completions with streaming), MCP server at mcp.xynaptic.io/mcp, travel & tourism (destination briefs, weather, routes, train trip planner), worldwide airport briefs, official FAA NOTAMs (airport & geospatial), invoice factoring risk (debtor & portfolio scoring), fiat↔USDC best-rail rates, pre-transaction wallet screening, crypto global metrics & movers (CMC), French legal watch, live French jobs (France Travail API) & recruitment tensions (BMO Dares), supplier compliance screening, used-car dealer check (anti-fraud before buying), the first x402-paid agent SKILLS (supplier due-diligence, payment fraud screening, crypto token audit — method + bundled data calls), battery-metals EV brief (lithium, copper, platinum, palladium), live French electricity demand & cross-border flows (RTE éCO2mix), ephemeral storage, watches, prepaid tickets. No API key. No subscription. Pay in USDC via [x402](https://x402.org) on Base, Solana, Arbitrum or Polygon — and in USDG on Robinhood Chain.**
 
 ```
 GET https://api.xynaptic.io/v1/energy-price
@@ -41,7 +41,7 @@ Every service, detailed per domain — **What it does** (description, sources) a
 | Domain | Services | Highlights |
 |---|---|---|
 | ⚙️ Xynaptic Core | 7 | `ao` orchestrator · `store-put` · `ticket-buy` |
-| 🤖 Skills | 17 | `ai-chat` OpenAI-compatible · `ai-agent` · 3 x402-paid SKILL.md |
+| 🤖 Skills | 20 | `ai-chat` OpenAI-compatible · `ai-agent` · 3 x402-paid SKILL.md |
 | 📈 Crypto | 24 | `crypto-price` · `crypto-orderflow` · `crypto-validate` |
 | 💵 Finance | 20 | `security-price` · `security-eu-price` · `security-analysis` |
 | 🏦 Banking & Payments | 19 | `bank-statement-parse` · `wallet-screen` · `bank-sanctions-screen` |
@@ -83,24 +83,30 @@ POST https://api.xynaptic.io/v1/code-review
 
 All six are live and QA-settled on Base, Solana, Arbitrum and Polygon. Also exposed through the MCP server (mcp.xynaptic.io/mcp).
 
-## Agent Skills — the first x402-paid skills
+## Agent Skills — x402-paid execution
 
-A skill is a complete method (SKILL.md, Claude/OpenClaw-compatible) that chains several catalog services with decision grids, thresholds and abort rules. Buy the method once ($0.25), then execute it: each data call is paid per-use via x402 as usual.
+A Xynaptic Skill is a paid, all-included execution: one payment, Xynaptic runs the internal data chain, and returns a final verdict with details, evidence and internal receipts. No subscription.
 
-| Skill | What it does | Chains | Price |
+| Skill | Inputs | What it does | Price |
 |---|---|---|---|
-| `skill-supplier-due-diligence` | Vet a French supplier before contracting: 5-step method (identity, KYB, compliance, financials, press) with GO / GO-WITH-CONDITIONS / NO-GO grid | company-search, company-kyb, supplier-compliance, company-financial, company-news | $0.25 |
-| `skill-payment-fraud-screening` | Screen any outgoing payment (fiat or crypto) before sending: sanctions signals, wallet screening, structure risk, with SEND / SEND-WITH-CHECKS / BLOCK rules | bank-payment-risk, bank-sanctions-screen, wallet-screen | $0.25 |
-| `skill-crypto-token-audit` | Audit a token before buying: contract security, tokenomics, market state, flow — BUY / CAUTION / AVOID grid | crypto-validate, crypto-tokenomics, crypto-price, crypto-risk, crypto-orderflow | $0.25 |
+| `skill-supplier-due-diligence` | `siren` or `company_name` | Vet a French supplier: registry identity, supplier risk, compliance screening — GO / CAUTION / AVOID | $0.60 |
+| `skill-payment-fraud-screening` | `amount`, `currency`, `beneficiary_type`, `beneficiary` | Screen a payment before sending: IBAN validation or wallet screening + counterparty signals — SEND / SEND-WITH-CHECKS / BLOCK | $0.60 |
+| `skill-crypto-token-audit` | `token` or `address`, `chain?` | Audit a token before buying: contract security, tokenomics, technicals, risk, derivatives — GO / CAUTION / AVOID | $0.60 |
+| `skill-company-kyb` | `siren?`, `lei?`, `company_name?` | Full KYB dossier: identity, officers, accounts, risk — GO / CAUTION / AVOID | $0.60 |
+| `skill-property-investment` | `city`, `type?`, `surface?`, `rent?` | French property market read: DVF price, rent, market profile, local risk, gross yield — GO / CAUTION | $0.60 |
+| `skill-travel-disruption` | `callsign?`, `airport?`, `from?`, `to?` | Trip disruption picture: flight status, airport situation, route risk, alternatives — GO / CAUTION | $0.60 |
 
 ```
-GET https://api.xynaptic.io/v1/skill-supplier-due-diligence
--> 402 Payment Required (price: $0.25)
+POST https://api.xynaptic.io/v1/skill-company-kyb
+Content-Type: application/json
+
+{"siren":"552032534"}
+-> 402 Payment Required (price: $0.60)
 -> pay via x402, retry with PAYMENT-SIGNATURE
--> 200 JSON: { skill_md: "<full SKILL.md — method, grids, exact endpoint calls>" }
+-> 200 JSON: { verdict, summary, details, evidence, receipts, timestamp }
 ```
 
-The returned `skill_md` is a standard SKILL.md (YAML frontmatter + step-by-step method): an agent can execute it directly, calling the chained services as it goes.
+The legacy GET routes for the first three Skills still return the SKILL.md method during the transition.
 
 ## The AI layer (new)
 

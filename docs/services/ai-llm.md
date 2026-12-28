@@ -349,59 +349,134 @@ POST https://api.xynaptic.io/v1/ai-property (question + city?)
 
 ---
 
-## `skill-supplier-due-diligence` — $0.25
+## `skill-supplier-due-diligence` — $0.60
 
-`GET https://api.xynaptic.io/v1/skill-supplier-due-diligence` — `(SKILL.md — méthode due diligence fournisseur FR)`
+`POST https://api.xynaptic.io/v1/skill-supplier-due-diligence`
 
 **What it does.**
 
-Xynaptic Skill — Supplier Due Diligence (France): the complete step-by-step method to vet a French supplier before contracting, as an agent-executable SKILL.md. Covers the 5-call chain (identity, KYB, compliance screening, financials, press) with a decision grid, thresholds, and red-flag abort rules. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
+Xynaptic Skill — Supplier Due Diligence (France): one payment, final verdict. POST JSON { siren or company_name, max_risk? }. Registry identity, supplier risk and compliance are collected internally, then returned as GO/CAUTION/AVOID with details and internal receipts. 0.60 USDC, all included.
 
 **How to use.**
 
 ```
-GET https://api.xynaptic.io/v1/skill-supplier-due-diligence (SKILL.md — méthode due diligence fournisseur FR)
--> 402 Payment Required (price: $0.25)
+POST https://api.xynaptic.io/v1/skill-supplier-due-diligence
+Content-Type: application/json
+
+{"siren":"552032534"}
+-> 402 Payment Required (price: $0.6)
 -> sign & retry with PAYMENT-SIGNATURE header
--> 200 JSON: facts, assessment, summary — agent-ready
+-> 200 JSON: verdict, summary, details, evidence, receipts, timestamp
 ```
 
 ---
 
-## `skill-payment-fraud-screening` — $0.25
+## `skill-payment-fraud-screening` — $0.60
 
-`GET https://api.xynaptic.io/v1/skill-payment-fraud-screening` — `(SKILL.md — méthode screening paiement fiat+crypto)`
+`POST https://api.xynaptic.io/v1/skill-payment-fraud-screening`
 
 **What it does.**
 
-Xynaptic Skill — Payment Fraud Screening: the method to screen any outgoing payment (fiat or crypto) before sending — beneficiary risk, sanctions signals, wallet screening — with SEND/SEND-WITH-CHECKS/BLOCK abort rules. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
+Xynaptic Skill — Payment Fraud Screening: one payment, final verdict before sending money. POST JSON { amount, currency, beneficiary_type, beneficiary, network?, context? }. IBAN validation or wallet screening and counterparty signals are collected internally, then returned as SEND / SEND-WITH-CHECKS / BLOCK with details and receipts. 0.60 USDC, all included.
 
 **How to use.**
 
 ```
-GET https://api.xynaptic.io/v1/skill-payment-fraud-screening (SKILL.md — méthode screening paiement fiat+crypto)
--> 402 Payment Required (price: $0.25)
+POST https://api.xynaptic.io/v1/skill-payment-fraud-screening
+Content-Type: application/json
+
+{"amount":1000,"currency":"EUR","beneficiary_type":"iban","beneficiary":"FR7630006000011234567890189"}
+-> 402 Payment Required (price: $0.6)
 -> sign & retry with PAYMENT-SIGNATURE header
--> 200 JSON: facts, assessment, summary — agent-ready
+-> 200 JSON: verdict, summary, details, evidence, receipts, timestamp
 ```
 
 ---
 
-## `skill-crypto-token-audit` — $0.25
+## `skill-crypto-token-audit` — $0.60
 
-`GET https://api.xynaptic.io/v1/skill-crypto-token-audit` — `(SKILL.md — méthode audit token avant achat)`
+`POST https://api.xynaptic.io/v1/skill-crypto-token-audit`
 
 **What it does.**
 
-Xynaptic Skill — Crypto Token Audit: the complete pre-purchase method to audit a token — contract security, tokenomics, market state, risk metrics, order flow — with a BUY/CAUTION/AVOID decision grid. The skill text is returned in skill_md; underlying data calls are paid separately via x402. GET no params.
+Xynaptic Skill — Crypto Token Audit: one payment, final pre-purchase verdict. POST JSON { token or address, chain? }. Contract security, tokenomics, technicals, risk and derivatives are collected internally, then returned as GO/CAUTION/AVOID with details and receipts. 0.60 USDC, all included.
 
 **How to use.**
 
 ```
-GET https://api.xynaptic.io/v1/skill-crypto-token-audit (SKILL.md — méthode audit token avant achat)
--> 402 Payment Required (price: $0.25)
+POST https://api.xynaptic.io/v1/skill-crypto-token-audit
+Content-Type: application/json
+
+{"token":"USDC","address":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","chain":"base"}
+-> 402 Payment Required (price: $0.6)
 -> sign & retry with PAYMENT-SIGNATURE header
--> 200 JSON: facts, assessment, summary — agent-ready
+-> 200 JSON: verdict, summary, details, evidence, receipts, timestamp
+```
+
+---
+
+## `skill-company-kyb` — $0.60
+
+`POST https://api.xynaptic.io/v1/skill-company-kyb`
+
+**What it does.**
+
+Xynaptic Skill — Company KYB: one payment, full KYB dossier. POST JSON { siren?, lei?, company_name? } (at least one identifier). Registry identity, officers, accounts and risk are collected internally, then returned with a GO/CAUTION/AVOID verdict and receipts. 0.60 USDC, all included.
+
+**How to use.**
+
+```
+POST https://api.xynaptic.io/v1/skill-company-kyb
+Content-Type: application/json
+
+{"siren":"552032534"}
+-> 402 Payment Required (price: $0.6)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: verdict, summary, details, evidence, receipts, timestamp
+```
+
+---
+
+## `skill-property-investment` — $0.60
+
+`POST https://api.xynaptic.io/v1/skill-property-investment`
+
+**What it does.**
+
+Xynaptic Skill — Property Investment: one payment, the buy-or-pass read on a French property market. POST JSON { city, type?, surface?, rent? }. Official DVF price, rent estimate, market profile and local risk are collected internally, then returned with estimated yield and verdict. 0.60 USDC, all included.
+
+**How to use.**
+
+```
+POST https://api.xynaptic.io/v1/skill-property-investment
+Content-Type: application/json
+
+{"city":"Nice","type":"Appartement","surface":60,"rent":1400}
+-> 402 Payment Required (price: $0.6)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: verdict, summary, details, evidence, receipts, timestamp
+```
+
+---
+
+## `skill-travel-disruption` — $0.60
+
+`POST https://api.xynaptic.io/v1/skill-travel-disruption`
+
+**What it does.**
+
+Xynaptic Skill — Travel Disruption: one payment, the disruption picture for a trip. POST JSON { callsign?, airport?, from?, to? }. Flight status, airport situation, route risk and alternatives are collected internally, then returned with a GO/CAUTION verdict and receipts. 0.60 USDC, all included.
+
+**How to use.**
+
+```
+POST https://api.xynaptic.io/v1/skill-travel-disruption
+Content-Type: application/json
+
+{"callsign":"AFR7TE","from":"LFPG","to":"EGLL"}
+-> 402 Payment Required (price: $0.6)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: verdict, summary, details, evidence, receipts, timestamp
 ```
 
 ---

@@ -2,12 +2,12 @@
 
 > Every service detailed: **What it does** and **How to use** (route, parameters, price, payment flow). No API key. Pay in USDC via [x402](https://x402.org) on Base, Solana or Polygon.
 
-**223 services across 19 domains** — same taxonomy as the live docs at https://xynaptic.io/docs. Machine-readable catalog: https://api.xynaptic.io — MCP: mcp.xynaptic.io/mcp
+**226 services across 19 domains** — same taxonomy as the live docs at https://xynaptic.io/docs. Machine-readable catalog: https://api.xynaptic.io — MCP: mcp.xynaptic.io/mcp
 
 | Domain | Services | File |
 |---|---|---|
 | Xynaptic Core | 7 | [`xynaptic-core-agent-runtime-storage.md`](xynaptic-core-agent-runtime-storage.md) |
-| Skills | 17 | [`ai-llm.md`](ai-llm.md) |
+| Skills | 20 | [`ai-llm.md`](ai-llm.md) |
 | Crypto | 24 | [`crypto-defi.md`](crypto-defi.md) |
 | Finance | 20 | [`finance-sec.md`](finance-sec.md) |
 | Banking & Payments | 19 | [`banking-payments.md`](banking-payments.md) |

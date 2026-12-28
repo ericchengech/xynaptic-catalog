@@ -1,6 +1,6 @@
 # Xynaptic
 
-> Real-world data for AI agents — pay per request via x402 (USDC). 223 live services. No API key, no account. Payments settle on-chain and are verifiable at https://api.xynaptic.io/trust
+> Real-world data for AI agents — pay per request via x402 (USDC). 226 live services. No API key, no account. Payments settle on-chain and are verifiable at https://api.xynaptic.io/trust
 
 Xynaptic provides real-time, verifiable data for AI agents: French company registry, crypto & DeFi, SEC & EU stocks, banking & payments, energy & grid, aviation, rail, health, real estate, insurance, news. Built for agents: HTTP 402 flow, MCP server, on-chain settlement.
 
@@ -50,13 +50,13 @@ Payment settles on the network the buyer chooses, and settlement gas is paid by 
 Services priced above the floor are identical on every network.
 
 
-## Services by domain — overview (223 total)
+## Services by domain — overview (226 total)
 
 ### Xynaptic Core — 7 services
 Examples: store-put ($0.02), store-get ($0.02), store-append ($0.02), watch-put ($0.02)
 Details: https://xynaptic.io/llms-full.txt#xynaptic-core
 
-### Skills — 17 services
+### Skills — 20 services
 Examples: ai-chat ($0.02), ai-agent ($0.05), ai-company ($0.1), ai-finance ($0.05)
 Details: https://xynaptic.io/llms-full.txt#skills
 
