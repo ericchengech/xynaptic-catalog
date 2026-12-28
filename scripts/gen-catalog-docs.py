@@ -421,6 +421,10 @@ def main():
     change |= remplacer_fichier(p, texte_full, rapports)
 
     change |= compter("README.md", r"(\*\*)([0-9]+)( pay-per-request data & AI APIs)", total, rapports)
+    # 28/12 : la phrase "reference par domaine" du README decrit les PAGES (docs/services/),
+    # pas le catalogue total -- les services "Newly deployed" n'y ont pas encore de fiche.
+    # Elle doit porter couverts : ni survendre (total) ni sous-vendre (compteur oublie).
+    change |= compter("README.md", r"(\[docs/services/\]\(docs/services/README\.md\)\*\* — \*\*)([0-9]+)( services, [0-9]+ domains\*\*)", couverts, rapports)
     change |= compter("docs/services/README.md", r"(\*\*)([0-9]+)( services across [0-9]+ domains\*\*)", total, rapports)
     change |= compter("package.json", r'("description": "Xynaptic MCP — )([0-9]+)( pay-per-request)', total, rapports)
     change |= compter_domaines(taxo, rapports)

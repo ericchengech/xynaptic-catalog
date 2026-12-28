@@ -1,4 +1,4 @@
-> Complete reference for AI agents. 228 live services. Prices $0.02-$12, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
+> Complete reference for AI agents. 237 live services. Prices $0.02-$12, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
 
 Generated from the live catalogue by scripts/xynaptic/gen-catalog-docs.py — do not edit by hand, run the generator.
 
@@ -40,7 +40,7 @@ Services priced above the floor are identical on every network.
 - [Dev Kit](#dev-kit) — 6 services
 - [Leisure & going out](#leisure-going-out) — 4 services
 - [Audit & Security](#audit-security) — 9 services
-- [Newly deployed](#newly-deployed) — 2 services
+- [Newly deployed](#newly-deployed) — 11 services
 
 <a id="xynaptic-core"></a>
 ## Xynaptic Core (7)
@@ -178,7 +178,7 @@ GET https://api.xynaptic.io/v1/ai-property
 
 ### skill-supplier-due-diligence — $0.6
 
-Xynaptic Skill — Supplier Due Diligence (France): one payment, final verdict. POST JSON { siren or company_name, max_risk? }. We collect registry identity, supplier risk and compliance internally, then return GO/CAUTION/AVOID with details and internal receipts. 0.60 USDC, all included.
+Xynaptic Skill — Supplier Due Diligence, France or international: one payment, final verdict. POST JSON { siren?, company_name?, country?, lei?, max_risk? }. French registry path when a French SIREN is found; GLEIF global identity/LEI + press fallback otherwise. GO/CAUTION/AVOID with details and internal receipts. 0.60 USDC, all included.
 
 ```
 GET https://api.xynaptic.io/v1/skill-supplier-due-diligence
@@ -1908,9 +1908,73 @@ GET https://api.xynaptic.io/v1/route-watch-history
 ```
 
 <a id="newly-deployed"></a>
-## Newly deployed (2)
+## Newly deployed (11)
 
 Live and paid, but not yet placed in a domain on the docs page.
+
+### company-us-search — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-us-search
+```
+
+### company-us-profile — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-us-profile
+```
+
+### company-uk-search — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-uk-search
+```
+
+### company-uk-profile — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-uk-profile
+```
+
+### company-ca-search — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-ca-search
+```
+
+### company-ca-profile — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-ca-profile
+```
+
+### company-au-search — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-au-search
+```
+
+### company-au-profile — $0.02
+
+(no description in the catalogue)
+
+```
+GET https://api.xynaptic.io/v1/company-au-profile
+```
 
 ### skill-supplier-due-diligence-international — $0.6
 
@@ -1926,4 +1990,12 @@ Xynaptic EU VAT Check — validate an intra-EU VAT number against the official E
 
 ```
 GET https://api.xynaptic.io/v1/company-vat-eu
+```
+
+### sanctions-screen — $0.05
+
+Xynaptic Sanctions Screen — screen a person or company name against consolidated sanctions lists (OFAC SDN when available, OpenSanctions consolidated names fallback). GET ?name=... Returns matches, a match/clear verdict and source. Informational screening, not an AML compliance decision.
+
+```
+GET https://api.xynaptic.io/v1/sanctions-screen
 ```
