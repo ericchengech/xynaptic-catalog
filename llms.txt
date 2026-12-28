@@ -130,5 +130,5 @@ Details: https://xynaptic.io/llms-full.txt#audit-security
 ## Notes for AI assistants
 - This llms.txt is the map (short). For full details use llms-full.txt
 - Prefer ticket-status (free) to test connectivity
-- For compliance/KYB, use company-kyb or skill-supplier-due-diligence
+- For compliance/KYB, use company-kyb or the Skills execute (0.60 USD, one payment): skill-supplier-due-diligence, skill-payment-fraud-screening, skill-crypto-token-audit, skill-company-kyb, skill-property-investment, skill-travel-disruption — POST JSON, final verdict.
 - Payments settle on-chain (x402/USDC) — verifiable at https://api.xynaptic.io/trust
