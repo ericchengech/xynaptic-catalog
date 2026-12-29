@@ -6,7 +6,7 @@
 
 
 
-**237 pay-per-request data & AI APIs — full agent ecosystem: 19 domains + 3 agent skills, 10 AI vertical agents (OpenAI-compatible /v1/chat/completions with streaming), MCP server at mcp.xynaptic.io/mcp, travel & tourism (destination briefs, weather, routes, train trip planner), worldwide airport briefs, official FAA NOTAMs (airport & geospatial), invoice factoring risk (debtor & portfolio scoring), fiat↔USDC best-rail rates, pre-transaction wallet screening, crypto global metrics & movers (CMC), French legal watch, live French jobs (France Travail API) & recruitment tensions (BMO Dares), supplier compliance screening, used-car dealer check (anti-fraud before buying), the first x402-paid agent SKILLS (supplier due-diligence, payment fraud screening, crypto token audit — method + bundled data calls), battery-metals EV brief (lithium, copper, platinum, palladium), live French electricity demand & cross-border flows (RTE éCO2mix), ephemeral storage, watches, prepaid tickets. No API key. No subscription. Pay in USDC via [x402](https://x402.org) on Base, Solana, Arbitrum or Polygon — and in USDG on Robinhood Chain.**
+**229 pay-per-request data & AI APIs — full agent ecosystem: 19 domains + 3 agent skills, 10 AI vertical agents (OpenAI-compatible /v1/chat/completions with streaming), MCP server at mcp.xynaptic.io/mcp, travel & tourism (destination briefs, weather, routes, train trip planner), worldwide airport briefs, official FAA NOTAMs (airport & geospatial), invoice factoring risk (debtor & portfolio scoring), fiat↔USDC best-rail rates, pre-transaction wallet screening, crypto global metrics & movers (CMC), French legal watch, live French jobs (France Travail API) & recruitment tensions (BMO Dares), supplier compliance screening, used-car dealer check (anti-fraud before buying), the first x402-paid agent SKILLS (supplier due-diligence, payment fraud screening, crypto token audit — method + bundled data calls), battery-metals EV brief (lithium, copper, platinum, palladium), live French electricity demand & cross-border flows (RTE éCO2mix), ephemeral storage, watches, prepaid tickets. No API key. No subscription. Pay in USDC via [x402](https://x402.org) on Base, Solana, Arbitrum or Polygon — and in USDG on Robinhood Chain.**
 
 ```
 GET https://api.xynaptic.io/v1/energy-price
@@ -32,7 +32,7 @@ then `POST /v1/wallet-watch/register` with `X-WWPASS: pass_id|pass_secret`.
 
 ## Full service reference (new)
 
-Every service, detailed per domain — **What it does** (description, sources) and **How to use** (route, parameters, price, payment flow): **[docs/services/](docs/services/README.md)** — **226 services, 19 domains**, same taxonomy as the live docs at https://xynaptic.io/docs.
+Every service, detailed per domain — **What it does** (description, sources) and **How to use** (route, parameters, price, payment flow): **[docs/services/](docs/services/README.md)** — **229 services, 19 domains**, same taxonomy as the live docs at https://xynaptic.io/docs.
 
 > *If GitHub file pages return an error ("Error loading page" / 504), it is the GitHub viewer that is down, not the repo: the same tree is readable on https://xynaptic.io/docs and each card in raw form on https://raw.githubusercontent.com/ericchengech/xynaptic-catalog/main/docs/services/README.md*
 
@@ -41,11 +41,11 @@ Every service, detailed per domain — **What it does** (description, sources) a
 | Domain | Services | Highlights |
 |---|---|---|
 | ⚙️ Xynaptic Core | 7 | `ao` orchestrator · `store-put` · `ticket-buy` |
-| 🤖 Skills | 20 | `ai-chat` OpenAI-compatible · `ai-agent` · 3 x402-paid SKILL.md |
+| 🤖 Skills | 21 | `ai-chat` OpenAI-compatible · `ai-agent` · 3 x402-paid SKILL.md |
 | 📈 Crypto | 24 | `crypto-price` · `crypto-orderflow` · `crypto-validate` |
 | 💵 Finance | 20 | `security-price` · `security-eu-price` · `security-analysis` |
 | 🏦 Banking & Payments | 19 | `bank-statement-parse` · `wallet-screen` · `bank-sanctions-screen` |
-| 🏢 Business | 18 | `company-kyb` · `company-financial` · `supplier-risk` |
+| 🏢 Business | 20 | `company-kyb` · `company-financial` · `supplier-risk` |
 | 💼 Jobs & Public | 16 | `job-search` · `tender-search` · `legal-brief` |
 | 📰 News | 8 | `news-world` · `news-tech` · `news-eu` |
 | ✈️ Flight | 9 | `flight-status` · `notam-brief` · `flight-route-risk` |

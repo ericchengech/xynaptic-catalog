@@ -573,3 +573,22 @@ POST https://api.xynaptic.io/v1/ai-industry (question + sector?/siren?)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
+
+---
+
+## `skill-supplier-due-diligence-international` — $0.60
+
+`POST https://api.xynaptic.io/v1/skill-supplier-due-diligence-international` — `(company_name ou lei, country?)`
+
+**What it does.**
+
+Xynaptic Skill — International Supplier Due Diligence: one payment, final verdict for an EU/UK/US/global supplier. POST JSON `{ company_name or lei, country? }`. We collect GLEIF global identity and LEI status, screen high-risk jurisdictions and name signals, and add live press coverage; return GO/CAUTION/AVOID with details and receipts. 0.60 USDC, all included.
+
+**How to use.**
+
+```
+POST https://api.xynaptic.io/v1/skill-supplier-due-diligence-international ({ company_name or lei, country? })
+-> 402 Payment Required (price: $0.60)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: verdict, details, receipts
+```

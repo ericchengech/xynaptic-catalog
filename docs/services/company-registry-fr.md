@@ -347,3 +347,41 @@ GET https://api.xynaptic.io/v1/company-international-profile (lei)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
 ```
+
+---
+
+## `company-vat-eu` — $0.03
+
+`GET https://api.xynaptic.io/v1/company-vat-eu` — `(?vat=FR27552032534 ou ?country=FR&vat=27552032534)`
+
+**What it does.**
+
+Xynaptic EU VAT Check — validate an intra-EU VAT number against the official European Commission VIES service. GET `?vat=FR27552032534` (or `?country=FR&vat=27552032534`). Returns valid/invalid, trader name, address, request date and source.
+
+**How to use.**
+
+```
+GET https://api.xynaptic.io/v1/company-vat-eu?vat=FR27552032534
+-> 402 Payment Required (price: $0.03)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: valid, trader name, address, source
+```
+
+---
+
+## `sanctions-screen` — $0.05
+
+`GET https://api.xynaptic.io/v1/sanctions-screen` — `(?name=AEROCARIBBEAN)`
+
+**What it does.**
+
+Xynaptic Sanctions Screen — screen a person or company name against OpenSanctions consolidated sanctions/watchlists (live API, cached 24h, strict name matching + topics filter), with consolidated names fallback. GET `?name=...`. Returns match/clear verdict, matched entities with aliases/countries/topics and source. Informational screening, not an AML compliance decision.
+
+**How to use.**
+
+```
+GET https://api.xynaptic.io/v1/sanctions-screen?name=AEROCARIBBEAN
+-> 402 Payment Required (price: $0.05)
+-> sign & retry with PAYMENT-SIGNATURE header
+-> 200 JSON: match/clear, matches, aliases, countries, topics, source
+```

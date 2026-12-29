@@ -1,4 +1,4 @@
-> Complete reference for AI agents. 237 live services. Prices $0.02-$12, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
+> Complete reference for AI agents. 229 live services. Prices $0.02-$12, USDC via x402 (HTTP 402). No API key. Payments settle on-chain. Verify at https://api.xynaptic.io/trust
 
 Generated from the live catalogue by scripts/xynaptic/gen-catalog-docs.py — do not edit by hand, run the generator.
 
@@ -22,11 +22,11 @@ Services priced above the floor are identical on every network.
 ## Quick index
 
 - [Xynaptic Core](#xynaptic-core) — 7 services
-- [Skills](#skills) — 20 services
+- [Skills](#skills) — 21 services
 - [Crypto](#crypto) — 24 services
 - [Finance](#finance) — 20 services
 - [Banking & Payments](#banking-payments) — 19 services
-- [Business](#business) — 18 services
+- [Business](#business) — 20 services
 - [Jobs & Public](#jobs-public) — 16 services
 - [News](#news) — 8 services
 - [Flight](#flight) — 9 services
@@ -40,7 +40,6 @@ Services priced above the floor are identical on every network.
 - [Dev Kit](#dev-kit) — 6 services
 - [Leisure & going out](#leisure-going-out) — 4 services
 - [Audit & Security](#audit-security) — 9 services
-- [Newly deployed](#newly-deployed) — 11 services
 
 <a id="xynaptic-core"></a>
 ## Xynaptic Core (7)
@@ -102,7 +101,7 @@ GET https://api.xynaptic.io/v1/ticket-status
 ```
 
 <a id="skills"></a>
-## Skills (20)
+## Skills (21)
 
 ### ai-chat — $0.02
 
@@ -186,7 +185,7 @@ GET https://api.xynaptic.io/v1/skill-supplier-due-diligence
 
 ### skill-payment-fraud-screening — $0.6
 
-Xynaptic Skill — Payment Fraud Screening: one payment, final verdict before sending money. POST JSON { amount, currency, beneficiary_type, beneficiary, network?, context? }. We validate IBAN or screen wallet and counterparty signals internally, then return SEND / SEND-WITH-CHECKS / BLOCK with details and receipts. 0.60 USDC, all included.
+Xynaptic Skill — Payment Fraud Screening: one payment, final verdict before sending money. POST JSON { amount, currency, beneficiary_type, beneficiary, network?, company_name?, country?, context? }. We validate IBAN or screen wallet, optionally identify/screen the beneficiary company worldwide (GLEIF/local registries + OpenSanctions), then return SEND / SEND-WITH-CHECKS / BLOCK with details and receipts. 0.60 USDC, all included.
 
 ```
 GET https://api.xynaptic.io/v1/skill-payment-fraud-screening
@@ -262,6 +261,14 @@ Xynaptic AI Industry — the industry vertical agent: live commodities, industri
 
 ```
 GET https://api.xynaptic.io/v1/ai-industry
+```
+
+### skill-supplier-due-diligence-international — $0.6
+
+Xynaptic Skill — International Supplier Due Diligence: one payment, final verdict for an EU/UK/US/global supplier. POST JSON { company_name or lei, country? }. We collect GLEIF global identity and LEI status, screen high-risk jurisdictions and name signals, and add live press coverage; return GO/CAUTION/AVOID with details and receipts. 0.60 USDC, all included.
+
+```
+GET https://api.xynaptic.io/v1/skill-supplier-due-diligence-international
 ```
 
 <a id="crypto"></a>
@@ -778,7 +785,7 @@ GET https://api.xynaptic.io/v1/factoring-portfolio-risk
 ```
 
 <a id="business"></a>
-## Business (18)
+## Business (20)
 
 ### company-search — $0.02
 
@@ -870,7 +877,7 @@ GET https://api.xynaptic.io/v1/company-changes
 
 ### company-international-search — $0.02
 
-Xynaptic International Company Search — worldwide company search by name (GLEIF LEI registry, 200+ jurisdictions: EU, US, UK, Asia, Canada, Australia...). Returns legal name, LEI, status, headquarters, jurisdiction for up to 10 matches. GET ?name=DANONE. The LEI registry covers entities active in financial transactions — the global identity layer.
+Xynaptic International Company Search — worldwide company search by name with local registry depth for US (SEC EDGAR), UK (Companies House public), Canada (Corporations Canada) and Australia (ABN Lookup), plus GLEIF LEI fallback for 200+ jurisdictions. GET ?name=DANONE&country=FR. Returns legal name, registry identifiers (LEI, CIK, company number, corp_id, ABN), status, headquarters and jurisdiction for up to 10 matches.
 
 ```
 GET https://api.xynaptic.io/v1/company-international-search
@@ -918,10 +925,26 @@ GET https://api.xynaptic.io/v1/car-dealer-check
 
 ### company-international-profile — $0.03
 
-Xynaptic International Company Profile — full global identity by LEI: legal name, legal address, country, legal jurisdiction, legal form, registration authority + LEI status (ISSUED/LAPSED/RETIRED) with dates. GET ?lei=969500KMUQ2B6CBAF162. GLEIF is the global gold standard for legal entity identification.
+Xynaptic International Company Profile — full global identity from one identifier: ?lei= (GLEIF), ?cik= (US SEC EDGAR), ?company_number= (UK Companies House), ?corp_id= (Canada Corporations Canada) or ?abn= (Australia ABN Lookup). Returns legal name, address, jurisdiction, legal form, status, local registry details and source. Example: GET ?cik=0000320193 for Apple Inc.
 
 ```
 GET https://api.xynaptic.io/v1/company-international-profile
+```
+
+### company-vat-eu — $0.03
+
+Xynaptic EU VAT Check — validate an intra-EU VAT number against the official European Commission VIES service. GET ?vat=FR27552032534 (or ?country=FR&vat=27552032534). Returns valid/invalid, trader name, address, request date and source.
+
+```
+GET https://api.xynaptic.io/v1/company-vat-eu
+```
+
+### sanctions-screen — $0.05
+
+Xynaptic Sanctions Screen — screen a person or company name against OpenSanctions consolidated sanctions/watchlists (live API, cached 24h, strict name matching + topics filter), with consolidated names fallback. GET ?name=... Returns match/clear verdict, matched entities with aliases/countries/topics and source. Informational screening, not an AML compliance decision.
+
+```
+GET https://api.xynaptic.io/v1/sanctions-screen
 ```
 
 <a id="jobs-public"></a>
@@ -1905,97 +1928,4 @@ Xynaptic Route Watch History — availability history of a registered target: up
 
 ```
 GET https://api.xynaptic.io/v1/route-watch-history
-```
-
-<a id="newly-deployed"></a>
-## Newly deployed (11)
-
-Live and paid, but not yet placed in a domain on the docs page.
-
-### company-us-search — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-us-search
-```
-
-### company-us-profile — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-us-profile
-```
-
-### company-uk-search — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-uk-search
-```
-
-### company-uk-profile — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-uk-profile
-```
-
-### company-ca-search — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-ca-search
-```
-
-### company-ca-profile — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-ca-profile
-```
-
-### company-au-search — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-au-search
-```
-
-### company-au-profile — $0.02
-
-(no description in the catalogue)
-
-```
-GET https://api.xynaptic.io/v1/company-au-profile
-```
-
-### skill-supplier-due-diligence-international — $0.6
-
-Xynaptic Skill — International Supplier Due Diligence: one payment, final verdict for an EU/UK/US/global supplier. POST JSON { company_name or lei, country? }. We collect GLEIF global identity and LEI status, screen high-risk jurisdictions and name signals, and add live press coverage; return GO/CAUTION/AVOID with details and receipts. 0.60 USDC, all included.
-
-```
-GET https://api.xynaptic.io/v1/skill-supplier-due-diligence-international
-```
-
-### company-vat-eu — $0.03
-
-Xynaptic EU VAT Check — validate an intra-EU VAT number against the official European Commission VIES service. GET ?vat=FR27552032534 (or ?country=FR&vat=27552032534). Returns valid/invalid, trader name, address, request date and source.
-
-```
-GET https://api.xynaptic.io/v1/company-vat-eu
-```
-
-### sanctions-screen — $0.05
-
-Xynaptic Sanctions Screen — screen a person or company name against consolidated sanctions lists (OFAC SDN when available, OpenSanctions consolidated names fallback). GET ?name=... Returns matches, a match/clear verdict and source. Informational screening, not an AML compliance decision.
-
-```
-GET https://api.xynaptic.io/v1/sanctions-screen
 ```

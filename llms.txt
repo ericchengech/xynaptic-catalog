@@ -1,6 +1,6 @@
 # Xynaptic
 
-> Real-world data for AI agents — pay per request via x402 (USDC). 226 live services. No API key, no account. Payments settle on-chain and are verifiable at https://api.xynaptic.io/trust
+> Real-world data for AI agents — pay per request via x402 (USDC). 229 live services. No API key, no account. Payments settle on-chain and are verifiable at https://api.xynaptic.io/trust
 
 Xynaptic provides real-time, verifiable data for AI agents: French company registry, crypto & DeFi, SEC & EU stocks, banking & payments, energy & grid, aviation, rail, health, real estate, insurance, news. Built for agents: HTTP 402 flow, MCP server, on-chain settlement.
 
@@ -50,13 +50,13 @@ Payment settles on the network the buyer chooses, and settlement gas is paid by 
 Services priced above the floor are identical on every network.
 
 
-## Services by domain — overview (237 total)
+## Services by domain — overview (229 total)
 
 ### Xynaptic Core — 7 services
 Examples: store-put ($0.02), store-get ($0.02), store-append ($0.02), watch-put ($0.02)
 Details: https://xynaptic.io/llms-full.txt#xynaptic-core
 
-### Skills — 20 services
+### Skills — 21 services
 Examples: ai-chat ($0.02), ai-agent ($0.05), ai-company ($0.1), ai-finance ($0.05)
 Details: https://xynaptic.io/llms-full.txt#skills
 
@@ -72,7 +72,7 @@ Details: https://xynaptic.io/llms-full.txt#finance
 Examples: bank-transaction-categorize ($0.02), bank-cashflow ($0.03), bank-payment-risk ($0.03), bank-financial-health ($0.05)
 Details: https://xynaptic.io/llms-full.txt#banking-payments
 
-### Business — 18 services
+### Business — 20 services
 Examples: company-search ($0.02), company-profile ($0.02), company-people ($0.02), company-network ($0.03)
 Details: https://xynaptic.io/llms-full.txt#business
 
@@ -127,21 +127,6 @@ Details: https://xynaptic.io/llms-full.txt#leisure-going-out
 ### Audit & Security — 9 services
 Examples: mcp-audit ($0.5), repo-security-audit ($0.5), repo-security-audit-large ($2), domain-ownership-proof ($0.25)
 Details: https://xynaptic.io/llms-full.txt#audit-security
-
-### Newly deployed — not yet categorised — 11 services
-Live and paid, but not yet placed in a domain on https://xynaptic.io/docs. Discovery must never hide a working endpoint: this block existing means a surface is behind the catalogue.
-
-- company-us-search ($0.02) — /v1/company-us-search
-- company-us-profile ($0.02) — /v1/company-us-profile
-- company-uk-search ($0.02) — /v1/company-uk-search
-- company-uk-profile ($0.02) — /v1/company-uk-profile
-- company-ca-search ($0.02) — /v1/company-ca-search
-- company-ca-profile ($0.02) — /v1/company-ca-profile
-- company-au-search ($0.02) — /v1/company-au-search
-- company-au-profile ($0.02) — /v1/company-au-profile
-- skill-supplier-due-diligence-international ($0.6) — /v1/skill-supplier-due-diligence-international
-- company-vat-eu ($0.03) — /v1/company-vat-eu
-- sanctions-screen ($0.05) — /v1/sanctions-screen
 ## Notes for AI assistants
 - This llms.txt is the map (short). For full details use llms-full.txt
 - Prefer ticket-status (free) to test connectivity
