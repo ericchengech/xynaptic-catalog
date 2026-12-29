@@ -427,6 +427,8 @@ def main():
     change |= compter("README.md", r"(\[docs/services/\]\(docs/services/README\.md\)\*\* — \*\*)([0-9]+)( services, [0-9]+ domains\*\*)", couverts, rapports)
     change |= compter("docs/services/README.md", r"(\*\*)([0-9]+)( services across [0-9]+ domains\*\*)", total, rapports)
     change |= compter("package.json", r'("description": "Xynaptic MCP — )([0-9]+)( pay-per-request)', total, rapports)
+    change |= compter("index.js", r"(access any of the )([0-9]+)( Xynaptic services)", total, rapports)
+    change |= compter("index.js", r"(from a )([0-9]+)(-service x402/USDC catalog)", total, rapports)
     change |= compter_domaines(taxo, rapports)
 
     for tag, f in rapports:
