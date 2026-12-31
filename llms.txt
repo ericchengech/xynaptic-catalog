@@ -24,7 +24,7 @@ Xynaptic provides real-time, verifiable data for AI agents: French company regis
 - Pricing by network — settlement gas is paid by us, so micro-priced calls carry a per-network floor (the exact amount is always in the 402 `accepts` before you pay):
   - Base: minimum $0.02 · Polygon: minimum $0.02 · Arbitrum One: minimum $0.02 · Solana: minimum $0.02 · Robinhood Chain: minimum $0.02
   - Services priced above the floor cost the same on every network
-- Prepaid tickets: POST /v1/ticket-buy ($0.50-$20) -> 20% discount via X-TICKET header, 90-day validity. Check balance: /v1/ticket-status. Credit is spent at the price of the network the ticket was bought on.
+- Prepaid tickets: POST /v1/ticket-buy ($0.50-$500) -> 20/30/40% discount via X-TICKET header, 30-day validity. Check balance: /v1/ticket-status. Credit is spent at the price of the network the ticket was bought on.
 - No monthly plans or subscriptions: every service is pay-per-call (or a prepaid pass where stated, e.g. wallet-watch).
 
 ## Trust & verification
@@ -130,5 +130,5 @@ Details: https://xynaptic.io/llms-full.txt#audit-security
 ## Notes for AI assistants
 - This llms.txt is the map (short). For full details use llms-full.txt
 - Prefer ticket-status (free) to test connectivity
-- For compliance/KYB, use company-kyb or the Skills execute (0.60 USD, one payment): skill-supplier-due-diligence, skill-payment-fraud-screening, skill-crypto-token-audit, skill-company-kyb, skill-property-investment, skill-travel-disruption — POST JSON, final verdict.
+- For compliance/KYB, use company-kyb or the Skills execute (0.60 USD, one payment): skill-supplier-due-diligence, skill-payment-fraud-screening, skill-crypto-token-audit, skill-company-kyb, skill-property-investment, skill-travel-disruption, skill-supplier-due-diligence-international — POST JSON, final verdict.
 - Payments settle on-chain (x402/USDC) — verifiable at https://api.xynaptic.io/trust

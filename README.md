@@ -183,9 +183,10 @@ VALIDATE    the devil's advocate: submit a thesis, we stress-test it against
             real data (registry, market) — strengths, weaknesses, factual
             contradictions with cited figures, counter-thesis, verdict + confidence.
 
-TICKETS     prepaid credit, no account: pay once (0.5-20 USDC), then send
+TICKETS     prepaid credit, no account: pay once (0.5-500 USDC), then send
             header `X-TICKET: ticket_id|ticket_secret` on ANY service —
-            20% off, no per-call blockchain payment, valid 90 days.
+            20/30/40% off ($0.50-$99 / $100-$499 / $500+), no per-call
+            blockchain payment, valid 30 days.
             Balance check: POST /v1/ticket-status (free).
 ```
 

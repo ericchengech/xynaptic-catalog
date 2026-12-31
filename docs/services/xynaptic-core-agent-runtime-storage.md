@@ -105,16 +105,16 @@ POST https://api.xynaptic.io/v1/watch-status (watch_id + watch_secret)
 
 ## `ticket-buy` — $0.5
 
-`POST https://api.xynaptic.io/v1/ticket-buy` — `(amount_usd 0.5-20)`
+`POST https://api.xynaptic.io/v1/ticket-buy` — `(amount_usd 0.5-500)`
 
 **What it does.**
 
-Xynaptic Ticket — prepaid credit: pay once (0.5-20 USDC), get a ticket_id|ticket_secret, consume any service with header X-TICKET at 20% off. Valid 90 days. POST { amount_usd }.
+Xynaptic Ticket — prepaid credit: pay once (0.5-500 USDC), get a ticket_id|ticket_secret, consume any service with header X-TICKET at 20/30/40% off. Valid 30 days. POST { amount_usd }.
 
 **How to use.**
 
 ```
-POST https://api.xynaptic.io/v1/ticket-buy (amount_usd 0.5-20)
+POST https://api.xynaptic.io/v1/ticket-buy (amount_usd 0.5-500)
 -> 402 Payment Required (price: $0.5)
 -> sign & retry with PAYMENT-SIGNATURE header
 -> 200 JSON: facts, assessment, summary — agent-ready
@@ -128,13 +128,12 @@ POST https://api.xynaptic.io/v1/ticket-buy (amount_usd 0.5-20)
 
 **What it does.**
 
-Xynaptic Ticket Status — free: check remaining prepaid credit and validity. POST body: {ticket_id, ticket_secret}. Returns {remaining_usd, expires}. Free endpoint.
+Xynaptic Ticket Status — free: check remaining prepaid credit and validity. POST body: {ticket_id, ticket_secret}. Returns {remaining_usd, network, spends, expired, expires_at}. Free endpoint.
 
 **How to use.**
 
 ```
 POST https://api.xynaptic.io/v1/ticket-status (ticket_id + ticket_secret, free)
--> 402 Payment Required (price: $FREE)
--> sign & retry with PAYMENT-SIGNATURE header
--> 200 JSON: facts, assessment, summary — agent-ready
+-> 200 JSON: remaining_usd, network, spends, expired, expires_at
+-> no payment, no wallet
 ```

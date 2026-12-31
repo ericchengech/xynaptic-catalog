@@ -169,6 +169,9 @@ NOMS_RESEAUX = {"base": "Base (eip155:8453)", "polygon": "Polygon (eip155:137)",
                "arbitrum": "Arbitrum One (eip155:42161)", "solana": "Solana",
                "robinhood": "Robinhood Chain (eip155:4663)"}
 
+# Routes dont le challenge x402 se demande en POST (les autres sont en GET).
+METHODES_POST = {"ticket-buy", "ticket-status", "watch-status"}
+
 
 def planchers_par_reseau(cat):
     """{reseau: minimum $} annonces par le catalogue servi (source = le 402)."""
@@ -288,15 +291,17 @@ def corps_llms_full(catalogue, taxo):
                            "Live on a docs page but missing from the machine catalogue: "
                            "the two surfaces disagree, fix it before it costs a buyer.", ""]
                 continue
+            methode = "POST" if n in METHODES_POST else "GET"
             lignes += [f"### {n} — ${p}", "", s.get("description") or "(no description in the catalogue)", "",
-                       "```", f"GET https://api.xynaptic.io{s['endpoint']}", "```", ""]
+                       "```", f"{methode} https://api.xynaptic.io{s['endpoint']}", "```", ""]
     if orphelins:
         lignes += ['<a id="newly-deployed"></a>', f"## Newly deployed ({len(orphelins)})", "",
                    "Live and paid, but not yet placed in a domain on the docs page.", ""]
         for s in orphelins:
+            methode = "POST" if s in METHODES_POST else "GET"
             lignes += [f"### {s} — ${cat[s]['price_usd']}", "",
                        cat[s].get("description") or "(no description in the catalogue)", "",
-                       "```", f"GET https://api.xynaptic.io{cat[s]['endpoint']}", "```", ""]
+                       "```", f"{methode} https://api.xynaptic.io{cat[s]['endpoint']}", "```", ""]
     return "\n".join(lignes).rstrip() + "\n"
 
 
